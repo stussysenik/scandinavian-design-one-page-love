@@ -1,11 +1,18 @@
-# The deployment only needs the viewer and the images it renders.
+# The deployment is only the viewer and the fold captures it renders.
+#
+# Note this is not the same list as .gitignore. Vercel uploads the working
+# directory, not the repository, so files that are gitignored but present on
+# disk still ship unless they are named here — which is how 129MB of full-page
+# captures ended up in the upload and stalled the deploy.
 node_modules
-scripts
+skills
 demos/_retired
+*-full.png
+bands
 demos/*/recon.json
 demos/*/recon.png
 demos/*/theme.css
-demos/*/bands
+demos/hn/before-after.png
 *.md
 package.json
 package-lock.json
