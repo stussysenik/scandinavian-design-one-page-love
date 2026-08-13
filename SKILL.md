@@ -94,6 +94,8 @@ These are three bands, and a product may ship four or more ink rungs. Keep the p
 
 Set ink with alpha colors rather than the `opacity` property. On a container it fades every descendant, and on a leaf it multiplies against whatever rung the element already sits on, quietly pushing supporting text below readable contrast. Do not introduce beige, cream, blue-gray, green-gray, or other tinted neutrals into interface chrome. Validate contrast rather than assuming these ranges are accessible in every context.
 
+The rungs above assume ink on the canvas. Anything sitting on a tint — an alternating row fill, a raised card, a callout — has less contrast available than the table implies, and the lowest rungs are the ones that fail. Re-measure the quiet rungs against the surface they actually land on rather than against the page.
+
 Where the product's neutrals already have zero channel spread and enough rungs, leave them as they are. Re-expressing a working hex ramp in alpha is risk at no visual gain, and it can actively break inverted contexts, since the same token often paints text over dark media where alpha black would disappear.
 
 For dark-canvas products, invert the system with the same discipline: a near-black canvas such as `#0A0A0A` and white primary ink. The alpha values do not carry across unchanged. The same alpha buys more contrast on a dark canvas than on a light one — 64% white on `#0A0A0A` reaches 8.2:1 where 64% black on white reaches 6.7:1 — so reusing the light percentages makes supporting text and chrome louder rather than quieter, which is the opposite of the intent. Use roughly `rgb(255 255 255 / 56%)` for secondary ink and `rgb(255 255 255 / 36%)` for tertiary to match the hierarchy the light ladder produces. Borders are the exception and invert almost exactly, so `rgb(255 255 255 / 10–12%)` holds.
@@ -126,7 +128,11 @@ Merchandising color is a third category, distinct from both. Loyalty badges, cam
 
 A signature color may also attach to the product's own primary datum — the gold on a rating, the green on a score. That is closer to a brand mark than to merchandising, and it survives at one instance: the aggregate figure the page exists to report. Every repetition of it across cards, histograms, and rails goes to ink, because one gold star is identity and seventeen are the palette. Keep whatever shape distinction accompanied it, so nothing is encoded by the color alone.
 
-Volume decides the ambiguous cases, and the measure is coverage rather than a raw count. A color that genuinely encodes state — an unread dot, a live indicator, an error badge — stops functioning as an accent when it saturates the region a reader scans: ten marks concentrated inside one card still say "this is the deals card," while the same ten scattered across a grid of a hundred say nothing at all. Where a state color has stopped distinguishing anything, let the shape and the label carry it and take the hue out. Say that as a trade rather than a free removal, because something was being communicated before you took it.
+Volume decides the ambiguous cases, and the measure is coverage rather than a raw count. A color that genuinely encodes state — an unread dot, a live indicator, an error badge — stops functioning as an accent when it saturates the region a reader scans: ten marks concentrated inside one card still say "this is the deals card," while the same ten scattered across a grid of a hundred say nothing at all.
+
+Alignment beats both count and coverage. One small mark repeated at the same horizontal position down a list stacks into a dotted rule the length of the page, and it reads as a line long before its area reads as saturation — two hundred stars occupying a tenth of a percent of the column are still the most prominent vertical element on it. Where a repeated mark shares an axis, judge it as a rule rather than as an accent.
+
+A repeated column has no aggregate. This test protects a signature color on the figure a page exists to report, which assumes there is one; a ranked list reports a ranking, and no single row is it. Where the primary datum repeats, the honest options are to neutralize the column and pay the identity back in weight, or to find a genuine aggregate elsewhere on the page — not to keep the color on an arbitrary row. Where a state color has stopped distinguishing anything, let the shape and the label carry it and take the hue out. Say that as a trade rather than a free removal, because something was being communicated before you took it.
 
 Note that a promotional flash is settled by the paragraph above and never reaches this test: it encodes no state at any volume.
 
@@ -181,6 +187,8 @@ The numbers in this section are defaults for surfaces that have no coherent syst
 - Leave quiet things quiet. A control that carried no boundary in the original does not earn one from the restyle, and boxing it promotes it above its neighbors for no reason.
 - Lines are judged against each other, so deleting most of them promotes the survivors. After any pass that removes rules, re-examine the ones you kept.
 - For repeated records, bind metadata to its record with a small gap and separate records with a much larger one; the eye groups on relative distance and needs no line. Reach for a hairline only when the space it would replace costs more density than the surface can afford, and name that trade when you make it.
+- An alternating row fill is a third option alongside space and a hairline, and on a long list it beats both. It costs no vertical space and draws no line, where space can add thousands of pixels to a list of a few hundred records and hairlines put one rule every hundred pixels. Keep it very quiet, around 3%, and remember it moves the contrast arithmetic for everything sitting on it.
+- The gap between records has to beat the largest gap *inside* one. Measure it rather than estimating: a card whose action row is pinned to the bottom leaves as much space inside a short item as a generous gutter provides between items, and the controls then read as belonging to the record below. Where the internal gap cannot be reduced, the gutter has to grow past it, and that costs density — which is the honest price of correct grouping.
 - Prefer thin dividers over boxed cards when grouping remains clear.
 - In segmented data regions, make shared borders meet cleanly. Dividers should span their intended container and adjacent cells should share edges without near-miss gaps caused by inconsistent padding.
 - Keep corner radii restrained, usually 6–12px.
@@ -217,6 +225,8 @@ Space reserved for decoration does not disappear when the decoration does. A ban
 Where a piece of decoration is also a control's only visible output — a gradient that a selector changes, an animation a button replays — quieting it is not the same as deleting it. Desaturate it so the control still has something to say, and verify the states remain distinguishable from one another.
 
 Where decoration varies per item, flatten it rather than desaturating it. A different hue behind each tile becomes a different grey behind each tile, which reads as an encoding that does not exist; a single flat surface says what the original said, which was nothing.
+
+Then check whether the container still earns its place. Flattening per-item colour is how a grid of varied tiles becomes a wall of identical boxes — the uniformity is manufactured by the pass rather than inherited from the page, and a fill that was carrying variety is left carrying nothing. Usually the answer is to remove it and let the type hierarchy and the gutter do the grouping.
 
 A tinted gradient laid over media is usually doing two jobs. Removing its hue also removes the scrim holding the text above it legible, so keep the scrim in neutral and drop only the color.
 
@@ -296,7 +306,7 @@ Correct these when they occur within scope, unless brand or function clearly req
 - Oversized headings or whitespace that reduce useful density
 - Low-contrast body text or controls
 - Color removed from status, focus, warning, error, success, selected, active, or destructive states
-- A shape or glyph that accompanies a semantic color flattened away with it, leaving the state carried by hue alone
+- A shape or glyph that accompanies a semantic color flattened away with it, leaving the state carried by hue alone. Check that what survives is still strong enough to read as a state: a selected tab distinguished from its neighbors only by a hairline once its fill goes neutral has technically kept a distinction and lost the affordance. Re-encode it rather than confirming a difference exists.
 - Semantic color removed as a side effect of a typography or label rule. This is the usual way it is lost, not a deliberate palette change: a breaking-news flag and an ordinary kicker are often the same element with the same markup, distinguished only by which token they read, so a rule about size and tracking that also sets `color` will take the state with it while the token you carefully preserved stays untouched.
 - Motion without a functional purpose
 

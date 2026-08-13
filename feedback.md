@@ -20,6 +20,95 @@ re-renders all four so you can see whether the change helped or broke something 
 
 ## Open
 
+### 13 Aug 2026 — IMDb Top 250, and two more bugs in my own tooling
+
+The set is complete at ten with all sites verified. This last report found two tools I wrote
+today reporting confidently wrong answers.
+
+**`density.js` was broken on any page that sets `scroll-behavior: smooth`.** It calls
+`window.scrollTo` and reads `getBoundingClientRect()` synchronously, so on IMDb every one of
+the seven "screens" measured y=0. It reported identical counts per screen and seven distinct
+links for a page carrying 250 title links — which also silently disabled its dropped-control
+check, since the whole page looked like a single viewport. *Fixed by forcing
+`scroll-behavior: auto` before measuring.* Verified afterwards: 10% more links per screen and
+a 14% shorter page.
+
+**`tints.js` exempted `svg` wholesale**, and IPC draws every icon as inline SVG, so the tool
+reported zero saturated colour with 250 gold stars on screen. Icons are chrome and belong on
+the ink ladder, so the exemption now covers only SVG inside a real media container, and
+illustration roots are named with `--exclude`. It now correctly surfaces IMDb's gold, IMDbPro
+cyan, and the ads-privacy blue — all intentional, all accounted for.
+
+**The volume rule got its sharpest correction yet, one hour after Amazon's.** Amazon
+established that coverage beats raw count. IMDb showed that *alignment* beats both: 250 stars
+occupy 0.14% of the column and pass any coverage test, but because every one sits at the same
+x they stack into a dotted gold rule running the length of the page, visible as a vertical
+stripe in the before capture. Aligned repetition reads as a line long before scattered
+repetition reads as saturation. *Now in the skill.*
+
+**And the rule's protected case does not exist on this page.** It preserves a signature colour
+on "the aggregate figure the page exists to report" — but a ranked list reports a ranking, and
+no single row is it. The agent's only literal option put the page's one identity moment on a
+sidebar factoid. *The skill now says a repeated primary datum has no aggregate, and names the
+honest options rather than pretending the rule resolves it.*
+
+**A third grouping option I had not considered.** The skill frames repeated records as space
+versus a hairline. IMDb already shipped the better answer: an alternating row fill costs no
+vertical space and draws no line, where space would have added ~6,000px and hairlines would
+have meant 250 rules. The page ends with zero rules in the list. *Added as a first-class
+option — with the caveat the agent also found, that a tint under the rows shaves contrast off
+every rung above it, which the opacity table never mentioned.*
+
+**Also fixed:** a neutralised state has to be re-encoded rather than merely checked, since the
+surviving shape may be too weak — a selected tab distinguished only by a hairline has kept a
+distinction and lost the affordance. And `websites.md` gained the mirror of the specificity
+trap: a `:hover` rule needs at least the weight of the resting rule it modifies, or it never
+fires, and no screenshot shows it.
+
+**Still open:** the all-caps rule wants a tool. This agent needed a blanket
+`* { text-transform: none }`, which the skill elsewhere warns produces a broken-looking page,
+and it was safe only because every uppercased string was checked by hand first. A script
+listing each element whose computed transform is uppercase alongside its raw markup string
+would be to that rule what `lines.js` is to borders.
+
+### 13 Aug 2026 — AWS, after a review round on the card grid
+
+The first pass produced 237 identical grey boxes, which is the escalation trigger rather than
+a fix for it. Sent back with four specific points; all four addressed.
+
+**The best finding is that the pass created the problem it was then judged on.** The `#f5f5f5`
+rectangles were not a card background — Rigel paints each item's fill on the card's `::before`
+from a per-item themed gradient. Flattening those saturated gradients was correct, and it is
+exactly what converted 237 *coloured* tiles into 237 *identical grey* ones. The uniformity was
+manufactured by the neutralising pass, not inherited from the page. *The skill now says to
+re-check whether a container still earns its place after its per-item colour is flattened,
+since a fill that was carrying variety is left carrying nothing.* Also worth noting the
+mechanical trap: `background: transparent` on the card did nothing, because the fill was on
+the pseudo-element — now in `websites.md`.
+
+**A precise formulation of the proximity rule, measured rather than estimated.** With the
+action row pinned to the bottom of each item, a one-line description leaves ~49px between the
+sentence and its controls. A 40px gutter therefore *loses* to the internal gap and the
+controls read as belonging to the item below. The agent measured both layouts, found the
+slack is identical either way, and raised the gutter to 64px — costing about four links per
+seven screens, which is the honest price of correct grouping. *The skill now says the gap
+between records must beat the largest gap inside one, and to measure it.*
+
+**Density improved rather than degraded**, which is the first time removing a container has
+gone that way in this set: items per screen 8.1 → 10.3, row pitch 332 → 261px, page 7%
+shorter, all 59 distinct links intact.
+
+**Two ceilings named honestly.** A floating assistant panel over a full-bleed grid cannot
+cover nothing without being removed; narrowing it from 478px to 300px cleared the first two
+columns entirely and cut the clipped strip from 378px to 200px, but the residue needs a source
+change. And an 800×800 `<canvas>` globe was the loudest object on the page and unreachable by
+any token or fill rule — `filter` is the only lever, and it was safe here only because nothing
+on the globe is encoded by hue. *That check is now in `websites.md`.*
+
+**Mobile confirmed the "own pass, not a check" rule again.** The desktop treatment applied at
+500px hit a two-column layout and went ragged; the breakpoint is 479px, and below it the
+uniform rows were costing 75px of air per item.
+
 ### 13 Aug 2026 — Discord, IMDb, Amazon: the set is complete at ten
 
 All ten demos now have a theme and a verified before/after pair. The three final reports

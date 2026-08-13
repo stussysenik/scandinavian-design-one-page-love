@@ -73,6 +73,13 @@ function countPerScreen({ screens, vh }) {
 }
 
 async function measure(page, css) {
+  // `scrollTo` does not complete synchronously when the page asks for smooth
+  // scrolling, so every measurement lands back at y=0 and each screen reports
+  // the same counts — which also silently defeats the dropped-control check,
+  // since the whole page looks like one viewport.
+  await page.addStyleTag({
+    content: 'html, body { scroll-behavior: auto !important; }',
+  });
   await page.evaluate(async () => {
     const step = Math.round(window.innerHeight * 0.8);
     const cap = Math.min(document.documentElement.scrollHeight, 30000);

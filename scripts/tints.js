@@ -143,13 +143,18 @@ if (!site) {
 
       // Product media is allowed its own colour. Anything inside a picture,
       // video, canvas, or svg is the medium, not the chrome around it.
+      // `svg` is deliberately not exempt on its own. Design systems draw their
+      // icons as inline SVG, and icons are chrome that belongs on the ink
+      // ladder — exempting the element wholesale made the tool blind to every
+      // icon on the page, including 250 gold stars it reported as clean. An
+      // SVG inside a real media container is still media, and a standalone
+      // illustration can be named with --exclude.
       const mediaSel =
-        'picture, video, canvas, svg, img, figure' +
-        (exclude ? `, ${exclude}` : '');
+        'picture, video, canvas, img, figure' + (exclude ? `, ${exclude}` : '');
       const inMedia = (el) => el.closest(mediaSel) !== null;
 
       const describeEl = (el) => {
-        const cls = String(el.className || '')
+        const cls = String(el.getAttribute('class') || '')
           .split(/\s+/)
           .filter(Boolean)
           .slice(0, 2)
@@ -238,7 +243,7 @@ if (!site) {
           };
           hit.count += 1;
           if (!hit.sample) {
-            const cls = String(el.className || '')
+            const cls = String(el.getAttribute('class') || '')
               .split(/\s+/)
               .filter(Boolean)
               .slice(0, 2)

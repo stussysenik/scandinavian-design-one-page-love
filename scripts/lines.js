@@ -96,7 +96,7 @@ function collect({ yMin, yMax }) {
   const describe = (el) => {
     const tag = el.tagName.toLowerCase();
     const id = el.id ? `#${el.id}` : '';
-    const cls = String(el.className || '')
+    const cls = String(el.getAttribute('class') || '')
       .split(/\s+/)
       .filter(Boolean)
       .slice(0, 3)

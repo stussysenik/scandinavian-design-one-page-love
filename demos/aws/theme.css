@@ -257,6 +257,14 @@ optgroup {
   --rg-color-text-body: #f9f9f9 !important;
   --rg-color-text-faded: rgb(255 255 255 / 62%) !important;
   --rg-color-text-disabled: rgb(255 255 255 / 36%) !important;
+  /* The footer is a dark subtree, but the light pills inside it read
+     `var(--rg-color-text-primary, #161D26)` and Rigel never declares that token
+     here — so the fallback painted, and the light-mode declaration above could
+     not reach past the `[data-rg-mode="dark"]` boundary. Every consumer of it in
+     a dark subtree is by definition sitting on a light surface, or it would
+     already be invisible, so pointing it at ink is safe. */
+  --rg-color-text-primary: var(--sd-ink) !important;
+
   --rg-color-text-primary-inverted: var(--sd-ink) !important;
   --rg-color-text-heading-inverted: var(--sd-ink) !important;
   --rg-color-text-title-inverted: var(--sd-ink) !important;
@@ -451,32 +459,140 @@ button.awsm-ik-navatar-icon,
 /* --------------------------------------------------------------------------
    7. Catalog — the page's actual product
 
-   The grid is `grid-auto-rows: 1fr`, so every row matches the tallest cell in
-   the grid — and the tallest cell is the "Show 8 more" card, which ships a
-   hard `height: 300px`. That is where 110px per item of empty space came
-   from. Releasing both is the single biggest density change here and it
-   removes nothing.
-   -------------------------------------------------------------------------- */
-div:has(> div > div > [data-rg-n="InteractiveCard"]) {
-  grid-auto-rows: auto !important;
-}
+   Two hundred and thirty-seven services, eight at a time, each in its own
+   #f3f3f7 rectangle at identical size and weight. That is the escalation
+   trigger verbatim — uniform cards of equal weight with no dominant element —
+   and on a surface whose whole job is scanning names, the box is the thing
+   competing with the name. The fill goes. What replaces it is the gutter the
+   grid already has, a hairline at the top of each item, and the type ladder.
 
+   One hairline per item rather than none: without it a three-column grid of
+   unboxed text blocks has no start edge, and the eye stops being able to tell
+   which description belongs to which name across a 40px gutter. Three
+   collinear runs per grid row is countable, and this is the dense-lookup case
+   the rule about countable rules exempts.
+
+   The 300px cell height came from "Show 8 more", which ships `height: 300px`
+   and, under `grid-auto-rows: 1fr`, set every row in the grid. Releasing that
+   one card is what buys the density back.
+   -------------------------------------------------------------------------- */
 div[class*="rgic_ea95ebd9"] {
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
-  padding: 24px 0 !important;
+  padding: 20px 0 !important;
 }
 
-[data-rg-n="InteractiveCard"] {
-  border-radius: 12px !important;
+/* `1fr` is kept deliberately. Rows equalise to the tallest item, which is now
+   an item rather than the pager, and that is what puts every arrow and plus
+   control in the grid on one baseline. Sizing rows to their own content is
+   ~30px tighter per row and lands the controls at three different heights. */
+div:has(> div > div > [data-rg-n="InteractiveCard"]) {
+  grid-auto-rows: 1fr !important;
+}
+
+[data-rg-n="InteractiveCard"][class],
+[data-rg-n="InteractiveCard"][class] > a > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
 }
 
-[data-rg-n="InteractiveCard"] > a > div {
-  padding: 20px !important;
-  row-gap: 10px !important;
-  column-gap: 10px !important;
+/* The fill was not on the card. Rigel paints it on the card's `::before` from
+   whichever themed gradient the item was assigned, so flattening those gradients
+   to a neutral wash — right for the hero and the resource rails — was what
+   turned 237 saturated tiles into 237 grey boxes. At rest there is now nothing
+   there; the wash stays available to hover and pressed, which is the only
+   visible output those states have. */
+[data-rg-n="InteractiveCard"][class]::before,
+[data-rg-n="InteractiveCard"] [data-rg-n="IconButton"][class]::before {
+  background-image: none !important;
+}
+
+[data-rg-n="InteractiveCard"][class] {
+  border-top: 1px solid var(--sd-rule) !important;
+}
+
+[data-rg-n="InteractiveCard"][class] > a > div {
+  padding: 14px 0 16px !important;
+  row-gap: 8px !important;
+  column-gap: 8px !important;
+}
+
+/* No resting fill means hover needs its own output. The item's own hairline
+   going to ink, plus the name underlining, says "this whole block is the
+   link" without putting a surface back. */
+[data-rg-n="InteractiveCard"][class]:hover {
+  border-top-color: var(--sd-ink) !important;
+}
+
+[data-rg-n="InteractiveCard"]:hover [data-rg-n="TitleText"] {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 0.14em !important;
+}
+
+/* The action row is pinned by the component with `margin-top: auto`, so uniform
+   rows put every arrow and plus on one baseline. That alone is not enough here:
+   with the panel gone there is nothing to make a void read as intentional, and
+   descriptions running one to three lines left a one-line item with 108px
+   between its sentence and its controls — which puts the controls closer to the
+   next item than to their own.
+
+   So the description gets the three lines it may need instead of the row
+   absorbing the difference. Every item's text block is then the same height,
+   the pinned row has almost nothing left to push against, and the residual gap
+   is a fraction of the gutter. The 28px paragraph margin has to go first or it
+   sits under the min-height and puts the variance straight back. */
+[data-rg-n="InteractiveCard"] [data-rg-n="BodyText"] {
+  min-height: calc(3 * 20.3px + 4px) !important;
+}
+
+[data-rg-n="InteractiveCard"] [data-rg-n="BodyText"] p {
+  margin: 0 !important;
+}
+
+/* AWS App Mesh ships without a plus control — verified against the unthemed
+   page, not something this stylesheet removed. Its action row was therefore
+   32px against its neighbours' 40px, which floated its arrow 4px off theirs.
+   Reserving the control's box keeps the row level whether or not it is there. */
+[data-rg-n="InteractiveCard"] [data-rg-n="SpaceBetween"] {
+  min-height: 40px !important;
+  align-items: center !important;
+}
+
+/* A one-line description leaves ~49px between its sentence and its controls,
+   and that is fixed: the row is as tall as a three-line item, so the slack has
+   to land somewhere between the text and the pinned action row whether the
+   description reserves the lines or the row absorbs them. Measured both ways,
+   the distance is identical. What is adjustable is the gutter, which has to beat
+   that 49px or the controls read as belonging to the item below. At 40px it
+   lost. */
+div:has(> div > div > [data-rg-n="InteractiveCard"]) {
+  row-gap: 64px !important;
+}
+
+/* The grid drops to one column below 480px — measured, not assumed; at 480 it
+   is still two, and a first attempt at 500px applied this to a two-column
+   layout and made it ragged. With one column there is no neighbour to share a
+   baseline with, so the uniform row and the reserved third line stop being
+   alignment and become 75px of air per item. Rows size to their own content,
+   the description takes the lines it needs, and the gutter drops to what
+   separates one item from the next rather than what beats an internal void. */
+@media (max-width: 479px) {
+  div:has(> div > div > [data-rg-n="InteractiveCard"]) {
+    grid-auto-rows: auto !important;
+    row-gap: 28px !important;
+  }
+
+  [data-rg-n="InteractiveCard"] [data-rg-n="BodyText"] {
+    min-height: 0 !important;
+  }
+
+  [data-rg-n="InteractiveCard"] [data-rg-n="SpaceBetween"] {
+    padding-top: 12px !important;
+  }
 }
 
 /* The category chip was a translucent white pill on a light panel — a
@@ -611,18 +727,34 @@ div[class*="rgic_ea95ebd9"] {
    hairline cards on the page's ink ladder at the size of the text around
    them. Both still open the assistant; the close buttons still close them.
    -------------------------------------------------------------------------- */
+/* The stack shipped 478px wide starting at x=942 — the exact left edge of the
+   catalog's third column, so it spanned a whole column of products. It cannot
+   be made to cover nothing: it is fixed to the bottom-right corner and its
+   lower edge is pinned by the launcher beneath it, while the grid runs to a
+   120px margin. Narrowing it and flushing it right moves its left edge from
+   942 to 1120, which takes the strip it clips off the first card row from
+   378px wide to 200px, and leaves the first two columns clear at every scroll
+   position. The residual is named in the report rather than papered over. */
+[data-testid="notification-container"] {
+  width: 300px !important;
+  max-width: 300px !important;
+  left: auto !important;
+  right: 0 !important;
+}
+
 [data-testid="notification-bubble"] {
   background: #fff !important;
   color: var(--sd-ink-body) !important;
   border: 1px solid var(--sd-rule-strong) !important;
   border-radius: 10px !important;
   box-shadow: 0 2px 8px rgb(0 0 0 / 6%) !important;
+  padding: 9px 11px !important;
 }
 
 [data-testid="notification-bubble"] * {
   color: var(--sd-ink-body) !important;
-  font-size: 13px !important;
-  line-height: 1.45 !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
 }
 
 /* The count duplicates what the two open panels already say, so its hue was
@@ -676,6 +808,25 @@ div[class*="rgng_d42c9fb9"] {
     #f2f2f2,
     #f2f2f2
   ) !important;
+}
+
+/* The globe is an 800x800 <canvas>, painted by script, so no token or fill rule
+   reaches it — it stayed a saturated cyan sphere through the whole token pass
+   and was the loudest thing left on the page by a wide margin. A filter is the
+   only lever CSS has on canvas pixels, and it is safe here because nothing on
+   the globe is encoded by hue: land and ocean differ in lightness, and the
+   markers are near-black discs whose available/coming-soon distinction is fill
+   versus ring. This is the one place on the page where desaturation is doing
+   the work rather than a colour decision. */
+[data-rg-n="InteractiveMap"] canvas,
+div[class*="rgim_"] canvas {
+  filter: grayscale(1) !important;
+}
+
+/* The region list's status dots, 9 of them, at #72747e. Same encoding as the
+   globe's markers — filled or ringed — so the slate is carrying nothing. */
+div[class*="rgim_0b4e2a2e"] {
+  background-color: var(--sd-ink-2) !important;
 }
 
 /* #d1d6db written literally, so no token reaches it. It is the rule between
