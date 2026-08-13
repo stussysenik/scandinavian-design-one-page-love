@@ -52,13 +52,18 @@ button {
   outline-offset: 3px;
 }
 
+/* No rules anywhere in the chrome. The masthead, the site list and the stage are
+   separated by space, which is enough on a page with three regions. */
 .masthead {
   padding: 40px 48px 32px;
-  border-bottom: 1px solid var(--line);
 }
 
+/* The masthead is a label, not a headline — it names the page and then gets out
+   of the way of the comparison below it. It stays in the page's sans at a light
+   weight; a monospace setting made it read as a code sample rather than a title. */
 h1 {
-  font-size: 28px;
+  font-size: 22px;
+  font-weight: 400;
 }
 
 .shell {
@@ -69,7 +74,6 @@ h1 {
 
 .sites {
   padding: 24px 24px 48px 48px;
-  border-right: 1px solid var(--line);
 }
 
 .nav-label {
@@ -107,7 +111,9 @@ h1 {
 }
 
 .stage {
-  padding: 24px 48px 56px;
+  /* No left padding: the captures start at the sidebar's edge so the page they
+     show is the leftmost thing in the column, not an inset panel. */
+  padding: 24px 48px 56px 0;
   min-width: 0;
 }
 
@@ -130,11 +136,13 @@ h2 {
   flex-shrink: 0;
 }
 
+/* Inverted from the usual segmented control: no track, and the selected segment
+   carries the fill instead of the unselected ones sitting on it. One shape is
+   filled rather than two, and on a page with no other chrome the track was the
+   only surface left. */
 .seg {
   display: flex;
   padding: 2px;
-  background: rgb(118 118 128 / 12%);
-  border-radius: 9px;
 }
 
 .seg button {
@@ -149,7 +157,7 @@ h2 {
 }
 
 .seg button[aria-pressed="true"] {
-  background: #fff;
+  background: var(--pressed);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -181,8 +189,9 @@ figcaption {
   margin-bottom: 8px;
 }
 
+/* The captures carry their own edges — a frame around them was a second border
+   around a picture of a bordered page. */
 .frame {
-  border: 1px solid var(--line);
   background: var(--fill);
   overflow: hidden;
 }
@@ -200,11 +209,16 @@ figcaption {
   color: var(--ink-3);
 }
 
+/* A hairline on the capture itself rather than on the frame around it. Most of
+   these pages are white to the edge, so without it the screenshot dissolves into
+   the page and you cannot see where the site stops. On the frame it would box
+   the full column in mobile view, where the capture is only 390px wide. */
 .compare img {
   display: block;
   width: 100%;
   height: auto;
   vertical-align: top;
+  border: 1px solid var(--line);
 }
 
 .compare.mobile .frame {
@@ -248,7 +262,7 @@ figcaption {
   .masthead,
   .sites,
   .stage {
-    padding-left: 24px;
+    padding-left: 0;
     padding-right: 24px;
   }
 
@@ -257,8 +271,6 @@ figcaption {
   }
 
   .sites {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
     padding-bottom: 16px;
   }
 

@@ -29,25 +29,18 @@ const ROOT = path.join(__dirname, '..');
 const INTER =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
 
-const [, , siteId, yMinArg, yMaxArg, widthArg] = process.argv;
-if (!siteId) {
-  console.error('usage: node scripts/lines.js <siteId> [yMin] [yMax] [width]');
-  process.exit(1);
-}
+const { resolveOrExit, fail } = require('./target');
+
+const [, , targetArg, yMinArg, yMaxArg, widthArg] = process.argv;
+const site = resolveOrExit(
+  targetArg,
+  'usage: node scripts/lines.js <url|siteId> [yMin] [yMax] [width]',
+);
 
 const yMin = Number(yMinArg ?? 0);
 const yMax = Number(yMaxArg ?? 100000);
 const width = Number(widthArg ?? 1440);
 const height = 900;
-
-const sites = JSON.parse(
-  fs.readFileSync(path.join(ROOT, 'demos', 'sites.json'), 'utf8'),
-);
-const site = sites.find((s) => s.id === siteId);
-if (!site) {
-  console.error(`unknown site: ${siteId}`);
-  process.exit(1);
-}
 
 function collect({ yMin, yMax }) {
   const hits = [];
@@ -186,9 +179,9 @@ function collect({ yMin, yMax }) {
 }
 
 (async () => {
-  const themePath = path.join(ROOT, 'demos', siteId, 'theme.css');
-  const theme = fs.existsSync(themePath) ? fs.readFileSync(themePath, 'utf8') : '';
-  const shared = fs.readFileSync(path.join(ROOT, 'demos', 'shared.css'), 'utf8');
+  // Both are empty when the target is a plain URL: your own page is inspected
+  // exactly as it is served, with nothing injected on top of it.
+  const { theme, shared } = site;
 
   const browser = await chromium.launch({
     channel: 'chrome',
@@ -203,9 +196,13 @@ function collect({ yMin, yMax }) {
 
   await page.goto(site.url, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(2200);
-  await page.addStyleTag({ content: shared }).catch(() => {});
-  await page.addStyleTag({ url: INTER }).catch(() => {});
-  if (theme) await page.addStyleTag({ content: theme });
+  // Only the override mode injects anything. Inter comes with the theme, so a
+  // page of your own is measured in the type it actually ships.
+  if (shared) await page.addStyleTag({ content: shared }).catch(() => {});
+  if (theme) {
+    await page.addStyleTag({ url: INTER }).catch(() => {});
+    await page.addStyleTag({ content: theme });
+  }
   await page.evaluate(() => document.fonts.ready).catch(() => {});
   await page.waitForTimeout(1200);
 
@@ -255,4 +252,4 @@ function collect({ yMin, yMax }) {
   report('vertical', found.filter((h) => h.axis === 'v'));
 
   await browser.close();
-})();
+})().catch(fail);

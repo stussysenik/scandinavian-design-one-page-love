@@ -17,11 +17,12 @@
 // them. Pass `--exclude=<selector>` to name the mockup roots, so the number
 // this prints is the chrome you actually own.
 //
-//   node scripts/tints.js <siteId> [minSpread] [maxSpread] [width] [--exclude=sel]
+//   node scripts/tints.js <url|siteId> [minSpread] [maxSpread] [width] [--exclude=sel]
 
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
+const { resolveOrExit, fail } = require('./target');
 
 // Match run-eval's browser identity. Without the real Chrome user agent and the
 // automation hint disabled, sites behind a WAF answer these probes with a 403
@@ -37,31 +38,21 @@ const INTER =
 const args = process.argv.slice(2);
 const excludeArg = args.find((a) => a.startsWith('--exclude='));
 const exclude = excludeArg ? excludeArg.slice('--exclude='.length) : '';
-const [siteId, minArg, maxArg, widthArg] = args.filter(
+const [targetArg, minArg, maxArg, widthArg] = args.filter(
   (a) => !a.startsWith('--'),
 );
-if (!siteId) {
-  console.error('usage: node scripts/tints.js <siteId> [minSpread] [maxSpread] [width]');
-  process.exit(1);
-}
+const site = resolveOrExit(
+  targetArg,
+  'usage: node scripts/tints.js <url|siteId> [minSpread] [maxSpread] [width] [--exclude=sel]',
+);
 
 const minSpread = Number(minArg ?? 5);
 const maxSpread = Number(maxArg ?? 40);
 const width = Number(widthArg ?? 1440);
 
-const sites = JSON.parse(
-  fs.readFileSync(path.join(ROOT, 'demos', 'sites.json'), 'utf8'),
-);
-const site = sites.find((s) => s.id === siteId);
-if (!site) {
-  console.error(`unknown site: ${siteId}`);
-  process.exit(1);
-}
 
 (async () => {
-  const themePath = path.join(ROOT, 'demos', siteId, 'theme.css');
-  const theme = fs.existsSync(themePath) ? fs.readFileSync(themePath, 'utf8') : '';
-  const shared = fs.readFileSync(path.join(ROOT, 'demos', 'shared.css'), 'utf8');
+  const { theme, shared } = site;
 
   const browser = await chromium.launch({
     channel: 'chrome',
@@ -76,9 +67,11 @@ if (!site) {
 
   await page.goto(site.url, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(2200);
-  await page.addStyleTag({ content: shared }).catch(() => {});
-  await page.addStyleTag({ url: INTER }).catch(() => {});
-  if (theme) await page.addStyleTag({ content: theme });
+  if (shared) await page.addStyleTag({ content: shared }).catch(() => {});
+  if (theme) {
+    await page.addStyleTag({ url: INTER }).catch(() => {});
+    await page.addStyleTag({ content: theme });
+  }
   await page.evaluate(() => document.fonts.ready).catch(() => {});
   await page.waitForTimeout(1200);
 
@@ -307,4 +300,4 @@ if (!site) {
   if (!saturated.length) console.log('  none');
 
   await browser.close();
-})();
+})().catch(fail);

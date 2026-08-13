@@ -7,13 +7,14 @@
 // labelled as the top. This captures each band directly from the live page at
 // full resolution instead.
 //
-//   node scripts/bands.js <siteId> [desktop|mobile] [maxBands]
+//   node scripts/bands.js <url|siteId> [desktop|mobile] [maxBands]
 //
 // Writes demos/<id>/bands/<viewport>-after-01.png ... and prints the list.
 
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
+const { resolveOrExit, fail } = require('./target');
 
 // Match run-eval's browser identity. Without the real Chrome user agent and the
 // automation hint disabled, sites behind a WAF answer these probes with a 403
@@ -26,11 +27,11 @@ const ROOT = path.join(__dirname, '..');
 const INTER =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
 
-const [, , siteId, viewportArg, maxArg] = process.argv;
-if (!siteId) {
-  console.error('usage: node scripts/bands.js <siteId> [desktop|mobile] [maxBands]');
-  process.exit(1);
-}
+const [, , targetArg, viewportArg, maxArg] = process.argv;
+const site = resolveOrExit(
+  targetArg,
+  'usage: node scripts/bands.js <url|siteId> [desktop|mobile] [maxBands]',
+);
 
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
@@ -40,26 +41,19 @@ const viewportName = viewportArg === 'mobile' ? 'mobile' : 'desktop';
 const viewport = VIEWPORTS[viewportName];
 const maxBands = Number(maxArg ?? 14);
 
-const sites = JSON.parse(
-  fs.readFileSync(path.join(ROOT, 'demos', 'sites.json'), 'utf8'),
-);
-const site = sites.find((s) => s.id === siteId);
-if (!site) {
-  console.error(`unknown site: ${siteId}`);
-  process.exit(1);
-}
 
 (async () => {
-  const dir = path.join(ROOT, 'demos', siteId);
-  const outDir = path.join(dir, 'bands');
+  // A demo writes beside its own captures; a URL writes to ./bands in the
+  // directory you ran from, so the tool needs no repo layout to be useful.
+  const outDir = site.dir
+    ? path.join(site.dir, 'bands')
+    : path.join(process.cwd(), 'bands');
   fs.mkdirSync(outDir, { recursive: true });
   for (const f of fs.readdirSync(outDir)) {
     if (f.startsWith(`${viewportName}-`)) fs.unlinkSync(path.join(outDir, f));
   }
 
-  const themePath = path.join(dir, 'theme.css');
-  const theme = fs.existsSync(themePath) ? fs.readFileSync(themePath, 'utf8') : '';
-  const shared = fs.readFileSync(path.join(ROOT, 'demos', 'shared.css'), 'utf8');
+  const { theme, shared } = site;
 
   const browser = await chromium.launch({
     channel: 'chrome',
@@ -74,9 +68,11 @@ if (!site) {
 
   await page.goto(site.url, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(2500);
-  await page.addStyleTag({ content: shared }).catch(() => {});
-  await page.addStyleTag({ url: INTER }).catch(() => {});
-  if (theme) await page.addStyleTag({ content: theme });
+  if (shared) await page.addStyleTag({ content: shared }).catch(() => {});
+  if (theme) {
+    await page.addStyleTag({ url: INTER }).catch(() => {});
+    await page.addStyleTag({ content: theme });
+  }
   await page.evaluate(() => document.fonts.ready).catch(() => {});
   await page.waitForTimeout(1500);
 
@@ -101,8 +97,8 @@ if (!site) {
       (bands * viewport.height < docH ? ` (capped at ${maxBands})` : ''),
   );
   for (const w of written) {
-    console.log(`  demos/${siteId}/bands/${w.name}   y=${w.top}`);
+    console.log(`  ${path.relative(process.cwd(), path.join(outDir, w.name))}   y=${w.top}`);
   }
 
   await browser.close();
-})();
+})().catch(fail);

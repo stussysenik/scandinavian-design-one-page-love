@@ -7,11 +7,12 @@
 // scrolls a viewport at a time and counts the distinct links intersecting each
 // screen, with and without the stylesheet, in one run.
 //
-//   node scripts/density.js <siteId> [desktop|mobile] [screens]
+//   node scripts/density.js <url|siteId> [desktop|mobile] [screens]
 
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
+const { resolveOrExit, fail } = require('./target');
 
 const ROOT = path.join(__dirname, '..');
 const INTER =
@@ -19,11 +20,11 @@ const INTER =
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-const [, , siteId, viewportArg, screensArg] = process.argv;
-if (!siteId) {
-  console.error('usage: node scripts/density.js <siteId> [desktop|mobile] [screens]');
-  process.exit(1);
-}
+const [, , targetArg, viewportArg, screensArg] = process.argv;
+const site = resolveOrExit(
+  targetArg,
+  'usage: node scripts/density.js <url|siteId> [desktop|mobile] [screens]',
+);
 
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
@@ -33,14 +34,6 @@ const viewportName = viewportArg === 'mobile' ? 'mobile' : 'desktop';
 const viewport = VIEWPORTS[viewportName];
 const screens = Number(screensArg ?? 7);
 
-const sites = JSON.parse(
-  fs.readFileSync(path.join(ROOT, 'demos', 'sites.json'), 'utf8'),
-);
-const site = sites.find((s) => s.id === siteId);
-if (!site) {
-  console.error(`unknown site: ${siteId}`);
-  process.exit(1);
-}
 
 function countPerScreen({ screens, vh }) {
   const rows = [];
@@ -100,10 +93,7 @@ async function measure(page, css) {
 }
 
 (async () => {
-  const dir = path.join(ROOT, 'demos', siteId);
-  const themePath = path.join(dir, 'theme.css');
-  const theme = fs.existsSync(themePath) ? fs.readFileSync(themePath, 'utf8') : '';
-  const shared = fs.readFileSync(path.join(ROOT, 'demos', 'shared.css'), 'utf8');
+  const { theme, shared } = site;
 
   const browser = await chromium.launch({
     channel: 'chrome',
@@ -154,4 +144,4 @@ async function measure(page, css) {
   );
   if (a.total < b.total)
     console.log(`\n  ${b.total - a.total} links present before are missing after — check for dropped controls.`);
-})();
+})().catch(fail);

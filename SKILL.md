@@ -116,7 +116,9 @@ Keep interface chrome, typography, dividers, and data visualization neutral by d
 
 Media that is mostly decoration is not protected by being media. A panel that is nine parts saturated gradient to one part product screenshot is the decorative gradient the escalation triggers name, and the fact that it ships inside a video or image frame does not change what it is. Judge by the proportion of the frame doing informational work.
 
-A product mockup rebuilt in live DOM is still a screenshot. Marketing pages routinely reconstruct their own interface in markup rather than shipping an image, and because that mockup reads the same tokens as the page around it, a token-level pass reaches inside and repaints the depicted product — dimming an app's own body text, or greying a dashboard that is supposed to look like the real thing. Both the hues and the neutrals inside such a mockup belong to the product being depicted, not to the page's chrome. Since there is no element boundary to rely on, construct one: redeclare the original tokens on the mockup's root rather than exempting selectors one at a time. A single established brand accent may be used sparingly for the primary action when it materially improves focus. Omit the accent when the user requests strict monochrome. Do not invent multiple decorative accents.
+A product mockup rebuilt in markup is still a screenshot. Marketing pages routinely reconstruct their own interface in DOM rather than shipping an image, and because that mockup reads the same tokens as the page around it, a token-level change reaches inside and repaints the depicted product — dimming an app's own body text, or graying a dashboard that is supposed to look like the real thing. Both the hues and the neutrals inside such a mockup belong to the product being depicted, so give it its own scope rather than exempting selectors one at a time.
+
+A single established brand accent may be used sparingly for the primary action when it materially improves focus. Omit the accent when the user requests strict monochrome. Do not invent multiple decorative accents.
 
 A brand mark is not chrome. Keep the product's own logo as it shipped, in full color, even as everything around it goes neutral. Where a brand publishes several colorways, "as shipped" has more than one answer: choose the published variant that survives the surface it now sits on, rather than leaving a white mark on a band you have just made light. On an otherwise monochrome page one small mark of signature color does more identity work than it did in the original, and desaturating it reads as decolorizing rather than designing. This covers the mark of the product you are designing; third-party marks appearing as customer logos, partner badges, or payment methods are social proof rather than identity, and go monochrome under Page Composition. Where a page carries both, the distinction is whose product the page belongs to.
 
@@ -245,7 +247,9 @@ For commerce and product-detail pages:
 
 ## Websites Without Source Access
 
-This skill targets codebases where markup, styles, scripts, and components can all change; structural redesign assumes that control. When asked to restyle a shipped or third-party site instead, read [websites.md](websites.md) for the constrained CSS-override fallback and its harness scripts, and say plainly that this mode has a lower ceiling than a source-level redesign.
+This skill is written for codebases you can change — markup, styles, components, and tokens — and everything above assumes that control. Prefer editing the system over layering on top of it: change the token rather than overriding its consumers, delete the rule rather than resetting it, and split a component when one is doing two jobs. An override that fights the existing code is a finding about the code, not a solution.
+
+When the target is a shipped or third-party site you cannot edit, read [websites.md](websites.md) for the constrained CSS-override fallback and its harness. Say plainly that this mode has a lower ceiling: composition bends only as far as the existing DOM allows, and a source-level redesign would go further.
 
 ## Page Composition and Storytelling
 
@@ -319,7 +323,7 @@ Prefer earlier moves over later ones:
 3. Remove ornament, redundant surfaces, and duplicated labels.
 4. Normalize spacing, alignment, and information density.
 5. Normalize typography, measure, tracking, and line height.
-6. Consolidate color, borders, radii, and elevation into shared tokens. After retargeting any token, find everything else that reads it before moving on, and check what each consumer uses it *for*: the same value that quiets a fill will shout as a border. An accent neutralized to black calms every button reading it and simultaneously turns a soft gold hairline into a hard black box — louder after the pass than before. Where one token feeds both, give the border the opaque twin of your hairline rather than the ink. A design system routinely spends one token in several places, so neutralizing a brand token can silently kill an active state defined as an alias of it, and a decorative badge may be borrowing the same value as a genuine error state — in which case neutralize the badge by class and leave the token alone.
+6. Consolidate color, borders, radii, and elevation into shared tokens. Before changing any token, find every consumer and check what each uses it *for*, because the same value that quiets a fill will shout as a border: an accent taken to black calms every button reading it and turns a soft gold hairline into a hard black box, louder after the change than before. A design system also spends one token in several roles, so a brand token often turns out to define an active state as an alias, and a decorative badge may be borrowing the value of a genuine error state. Where one token serves two jobs, that is usually the finding — split it rather than picking a compromise value.
 7. Refine controls, affordances, focus, hover, pressed, disabled, loading, empty, and error states.
 8. Add or tune motion only after the static hierarchy works.
 
@@ -341,8 +345,8 @@ If any browser, preview, screenshot, or computer-use tool exists, visual verific
 1. Start or locate the real application and open the exact changed route.
 2. Capture fixed desktop and mobile screenshots before and after the change.
 3. Inspect the rendered screenshots rather than relying on code or DOM structure.
-4. Measure interaction states rather than photographing them. Hover, focus, and pressed rules are lost to specificity in ways no screenshot shows, so read the computed style with the state forced rather than trusting that the rule you wrote is the rule that won.
-5. Verify removals in the rendered output rather than in the declaration. Not every line is a border: interfaces draw them with `box-shadow`, a `::before` or `::after` bar, or an element collapsed to one pixel, so a `border: 0` rule is not evidence a line is gone. Enumerate what the page actually paints instead of what your stylesheet mentions, and neutralize with the `border` shorthand before drawing the single edge you want, because you rarely know which edges were already styled.
+4. Measure interaction states rather than photographing them. A hover, focus, or pressed rule can lose a specificity contest and simply never fire, which no screenshot reveals, so read the computed style with the state forced rather than trusting that the rule you wrote is the rule that won.
+5. Verify removals in the rendered output rather than in the declaration. Not every line is a border: interfaces draw them with `box-shadow`, a `::before` or `::after` bar, or an element collapsed to one pixel, so deleting a `border` is not evidence a line is gone. Enumerate what the interface actually paints rather than what the source mentions.
 6. Inspect small controls zoomed. A few pixels of misalignment are invisible at page scale and will survive both a fix and a full-page verification pass.
 7. Exercise the primary interaction, keyboard focus, hover or pressed states, and any changed responsive behavior.
 8. Give the narrow viewport its own pass rather than a check. Padding, insets, and borders written for a wide column are a large fraction of a phone's width, and a rule that is a refinement at 1440px is a regression at 390px.
@@ -351,6 +355,15 @@ If any browser, preview, screenshot, or computer-use tool exists, visual verific
 11. Correct visible problems and recapture until the result passes.
 
 If no browser tooling is available, state that visual verification was not possible. Never claim a design was visually verified from code inspection alone.
+
+Four checks in this list are hard to do by eye and are scripted in `scripts/`, alongside this file. Each takes a URL, normally a route on your dev server, and needs only `playwright-core` plus a local Chrome:
+
+- `node scripts/lines.js <url>` — every rule the page paints, horizontal and vertical, with the mechanism drawing it. Run it after any pass that removes dividers.
+- `node scripts/tints.js <url>` — colors whose channel spread marks them as tinted neutrals, plus an inventory of the saturated color a monochrome pass has to account for.
+- `node scripts/density.js <url>` — items visible per screen, so a density claim is measured rather than estimated.
+- `node scripts/bands.js <url>` — a long page sliced into reviewable viewport-height captures.
+
+Read what they print rather than assuming a clean run means a clean page: each answers one narrow question, and the sections above say where each is known to mislead.
 
 Name any state you could not reach rather than implying the whole surface was checked. Visited links, error and loading states, and authenticated views are commonly unreachable in a screenshot harness.
 
