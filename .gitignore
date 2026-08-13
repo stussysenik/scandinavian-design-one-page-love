@@ -1,4 +1,18 @@
 node_modules/
-*.png
 .DS_Store
 .env*
+
+# Verification artifacts, not deliverables. The gallery renders the fold pair;
+# these are the full-page and sliced captures an agent reads while working, and
+# every re-run rewrites all of them, so committing them would add a full copy of
+# the whole set to history each time. Regenerate with `run-eval.js snap` and
+# `bands.js`.
+*-full.png
+demos/*/bands/
+
+# Scratch probes agents write inside a demo folder while working.
+demos/*/_*.js
+
+# Demos dropped from the set. Their stylesheets are kept as a record of the
+# reasoning; their screenshots are not worth 110MB of history.
+demos/_retired/**/*.png

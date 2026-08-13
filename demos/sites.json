@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hn",
+    "name": "Hacker News",
+    "url": "https://news.ycombinator.com/",
+    "role": "stress-density"
+  },
+  {
+    "id": "craigslist",
+    "name": "Craigslist",
+    "url": "https://sfbay.craigslist.org/",
+    "role": "stress-index"
+  },
+  {
+    "id": "wikipedia",
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Scandinavian_design",
+    "role": "stress-longform"
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "url": "https://github.com/torvalds/linux",
+    "role": "stress-product"
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "url": "https://stripe.com/",
+    "role": "stress-marketing"
+  },
+  {
+    "id": "ikea",
+    "name": "IKEA",
+    "url": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-80275887/",
+    "role": "stress-commerce"
+  },
+  {
+    "id": "yahoo-finance",
+    "name": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/AAPL/",
+    "role": "stress-data"
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "url": "https://discord.com/",
+    "role": "stress-dark"
+  },
+  {
+    "id": "imdb",
+    "name": "IMDb",
+    "url": "https://www.imdb.com/chart/top/",
+    "role": "stress-media"
+  },
+  {
+    "id": "aws",
+    "name": "AWS",
+    "url": "https://aws.amazon.com/products/?nc2=h_prod_fs_prod&sc_channel=ps",
+    "role": "stress-catalog"
+  }
+]

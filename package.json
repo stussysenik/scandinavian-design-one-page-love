@@ -1,0 +1,13 @@
+{
+  "name": "scandinavian-design",
+  "private": true,
+  "scripts": {
+    "recon": "node scripts/run-eval.js recon",
+    "snap": "node scripts/run-eval.js snap",
+    "eval": "node scripts/run-eval.js all",
+    "site": "npx --yes serve . -l 4173"
+  },
+  "dependencies": {
+    "playwright-core": "^1.62.1"
+  }
+}

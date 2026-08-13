@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scandinavian design — before and after</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <h1>/scandinavian-design</h1>
+    </header>
+
+    <div class="shell">
+      <nav class="sites" aria-label="Pages">
+        <p class="nav-label">Pages</p>
+        <ol id="site-list"></ol>
+      </nav>
+
+      <main class="stage">
+        <div class="toolbar">
+          <div class="toolbar-copy">
+            <h2 id="site-name"></h2>
+          </div>
+          <div class="toolbar-controls">
+            <div class="seg" role="group" aria-label="Viewport">
+              <button type="button" id="btn-desktop" aria-pressed="true">Desktop</button>
+              <button type="button" id="btn-mobile" aria-pressed="false">Mobile</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare" id="compare">
+          <figure>
+            <figcaption>Before</figcaption>
+            <div class="frame">
+              <img id="img-before" alt="" />
+            </div>
+          </figure>
+          <figure>
+            <figcaption>After</figcaption>
+            <div class="frame">
+              <img id="img-after" alt="" />
+            </div>
+          </figure>
+        </div>
+
+        <p class="hint">
+          Arrow keys move between pages. D and M switch desktop and mobile.
+        </p>
+      </main>
+    </div>
+
+    <script src="site.js"></script>
+  </body>
+</html>

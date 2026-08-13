@@ -1,0 +1,632 @@
+/* ==========================================================================
+   IMDb — Top 250 chart — Scandinavian override
+
+   Structural problem: a 250-row ranked list where every row spends four
+   stacked lines on three lines of content. The rank arrives as a filled blue
+   signpost on its own line above the title, so each record reads as a tiny
+   article with a heading rather than as row #37 of 250. Below the rank sit a
+   title, a metadata line, and a rating line carrying a gold star, two blue
+   text buttons and a blue info disc. 363px of masthead runs above the first
+   row, and a 424px sidebar of five bordered cards runs beside it. Blue
+   (#0e63be) paints the rank, the filter chip, both progress bars, every
+   button and every link; gold (#f5c518) paints 251 stars and three 4px
+   chapter bars; the header is #121212, the footer and the recently-viewed
+   strip are #000.
+
+   Target hierarchy: the rank and the title on one line, so the list reads as
+   a list; metadata and rating bound to that line by proximity; the alternating
+   row fill kept as the record separator because on 250 rows it is the only
+   grouping device that costs no vertical space at all. Colour survives in
+   three places: the poster thumbnails, the IMDb wordmark, and one gold star on
+   the chart's own aggregate rating in the sidebar.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+
+   IPC writes colour as a fallback pair — `color:#0e63be;
+   color:var(--ipt-on-base-accent2-color)` — so the token wins wherever one
+   exists. `!important` rather than specificity, because IMDb ships a
+   `:root :root` rule its plain `:root` declarations lose to.
+
+   IMDb's light ink ramp is alpha-black with zero channel spread and three
+   rungs, so it is nudged rather than rebuilt. The one real change is the
+   secondary rung: .54 composites to #757575, which is 4.48:1 on white, and on
+   this page that rung carries the year, the runtime, the certificate, the
+   rating value and the vote count on all 250 rows. That is not optional
+   metadata, so it goes to .60 (4.9:1). The .38 hint rung stays for what it
+   actually holds here — dot dividers and disabled controls.
+   -------------------------------------------------------------------------- */
+:root {
+  --sd-dark: #121212;
+  --sd-ink: rgb(0 0 0 / 87%);
+  --sd-ink-2: rgb(0 0 0 / 60%);
+  --sd-ink-3: rgb(0 0 0 / 44%);
+  --sd-rule: rgb(0 0 0 / 10%);
+  --sd-hover: rgb(0 0 0 / 5%);
+  --sd-pressed: rgb(0 0 0 / 9%);
+  /* The zebra stripe. 250,250,250 is 2% black; 3% is enough to read as a
+     boundary at a glance without banding the page into stripes. */
+  --sd-stripe: rgb(0 0 0 / 3%);
+
+  --sd-ink-alt: rgb(255 255 255 / 100%);
+  --sd-ink-alt-2: rgb(255 255 255 / 56%);
+  --sd-ink-alt-3: rgb(255 255 255 / 36%);
+  --sd-rule-alt: rgb(255 255 255 / 12%);
+  --sd-hover-alt: rgb(255 255 255 / 9%);
+  --sd-pressed-alt: rgb(255 255 255 / 14%);
+
+  --ipt-on-base-textPrimary-color: var(--sd-ink) !important;
+  --ipt-on-base-textSecondary-color: var(--sd-ink-2) !important;
+  --ipt-on-base-textHint-color: var(--sd-ink-3) !important;
+  --ipt-on-base-textDisabled-color: var(--sd-ink-3) !important;
+  --ipt-on-base-textIcon-color: var(--sd-ink-2) !important;
+  --ipt-base-border-color: var(--sd-rule) !important;
+  --ipt-base-border-opacity: 0.1 !important;
+  --ipt-base-hover-bg: var(--sd-hover) !important;
+  --ipt-base-hover-opacity: 0.05 !important;
+  --ipt-base-pressed-bg: var(--sd-pressed) !important;
+  --ipt-base-pressed-opacity: 0.09 !important;
+  --ipt-base-shade1-bg: var(--sd-stripe) !important;
+  --ipt-base-shade1-color: var(--sd-stripe) !important;
+
+  /* The dark ladder is for the chrome only — header, footer and the
+     recently-viewed strip. The same alpha buys more contrast on near-black
+     than on white, so IMDb's own .7/.5 would make the chrome louder rather
+     than quieter; .56/.36 reproduce the light hierarchy. Its .32 pressed fill
+     was a third of the way to white against the ~14% a light wash needs. */
+  --ipt-on-baseAlt-textPrimary-color: var(--sd-ink-alt) !important;
+  --ipt-on-baseAlt-textSecondary-color: var(--sd-ink-alt-2) !important;
+  --ipt-on-baseAlt-textHint-color: var(--sd-ink-alt-3) !important;
+  --ipt-on-baseAlt-textDisabled-color: var(--sd-ink-alt-3) !important;
+  --ipt-on-baseAlt-textIcon-color: var(--sd-ink-alt) !important;
+  --ipt-baseAlt-border-color: var(--sd-rule-alt) !important;
+  --ipt-baseAlt-border-opacity: 0.12 !important;
+  --ipt-baseAlt-hover-bg: var(--sd-hover-alt) !important;
+  --ipt-baseAlt-hover-opacity: 0.09 !important;
+  --ipt-baseAlt-pressed-bg: var(--sd-pressed-alt) !important;
+  --ipt-baseAlt-pressed-opacity: 0.14 !important;
+
+  /* Accent 1 is IMDb gold, doing two jobs on this page: the 4px bar beside
+     each of the three sidebar chapter headings (decoration, removed in
+     section 7) and the rating star (section 5). The star reads
+     `--ipt-on-base-accent1-color`, so retargeting that neutralises all 251 at
+     once and the one that stays is re-goldened by name. */
+  --ipt-accent1-color: #e6e6e6 !important;
+  --ipt-accent1-bg: #e6e6e6 !important;
+  --ipt-on-accent1-color: var(--sd-ink) !important;
+  --ipt-on-base-accent1-color: var(--sd-ink-2) !important;
+  --ipt-on-baseAlt-accent1-color: var(--sd-ink-alt-2) !important;
+
+  /* Accent 2 is the link/action blue. Ink for text and icons; the two places
+     it paints a surface — the filter chip and the progress fills — are given
+     their own values in sections 4 and 6, because black is the wrong weight
+     for a filter trigger and for a 12px data bar. */
+  --ipt-accent2-color: #000 !important;
+  --ipt-accent2-bg: #000 !important;
+  --ipt-on-accent2-color: #fff !important;
+  --ipt-on-base-accent2-color: var(--sd-ink) !important;
+  --ipt-on-baseAlt-accent2-color: var(--sd-ink-alt) !important;
+  --ipt-altAccent2-color: #fff !important;
+  --ipt-altAccent2-bg: #fff !important;
+  --ipt-on-altAccent2-color: var(--sd-dark) !important;
+
+  /* IMDb's focus ring is a 1px dashed hairline. One pixel of dashes has no
+     field to register against on either canvas here, so both go solid and
+     double in weight; the colours stay whatever they were. */
+  --ipt-focus-outline-on-base: 2px solid rgb(0 0 0 / 87%) !important;
+  --ipt-focus-outline-on-baseAlt: 2px solid #fff !important;
+  --ipt-focus-outline-on-baseAlt-default: 2px solid #fff !important;
+
+  /* One radius. IMDb ran four: 4px corners, 12px media, 24px buttons, 16px
+     chips. Filter chips keep their pill because tags are a distinct family. */
+  --ipt-cornerRadius: 8px !important;
+  --ipt-mediaRadius: 8px !important;
+  --ipt-buttonRadius: 8px !important;
+  --radius-corner: 8px !important;
+  --radius-media: 8px !important;
+  --radius-button: 8px !important;
+}
+
+/* The header, the footer and the recently-viewed strip are styled-components
+   that re-emit a resolved theme object as literal values on themselves, so a
+   :root override reaches none of them. Restated here. */
+.imdb-header,
+.imdb-footer,
+.footer__sign-in,
+.drawer__panel,
+.ipc-page-background--baseAlt,
+.ipc-page-section--baseAlt {
+  --ipt-on-baseAlt-textPrimary-color: var(--sd-ink-alt) !important;
+  --ipt-on-baseAlt-textSecondary-color: var(--sd-ink-alt-2) !important;
+  --ipt-on-baseAlt-textHint-color: var(--sd-ink-alt-3) !important;
+  --ipt-on-baseAlt-textDisabled-color: var(--sd-ink-alt-3) !important;
+  --ipt-on-baseAlt-textIcon-color: var(--sd-ink-alt) !important;
+  --ipt-baseAlt-border-color: var(--sd-rule-alt) !important;
+  --ipt-baseAlt-hover-bg: var(--sd-hover-alt) !important;
+  --ipt-baseAlt-pressed-bg: var(--sd-pressed-alt) !important;
+  --ipt-on-baseAlt-accent1-color: var(--sd-ink-alt) !important;
+  --ipt-on-baseAlt-accent2-color: var(--sd-ink-alt) !important;
+
+  --ipt-accent1-color: #fff !important;
+  --ipt-accent1-bg: #fff !important;
+  --ipt-on-accent1-color: var(--sd-dark) !important;
+  --ipt-accent2-color: #fff !important;
+  --ipt-accent2-bg: #fff !important;
+  --ipt-on-accent2-color: var(--sd-dark) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Canvas
+
+   Three darks become one. #121212 is the header's own value — zero channel
+   spread, already inside the skill's near-black band — so unifying to it
+   flattens the header/footer step without importing a fourth near-black.
+   -------------------------------------------------------------------------- */
+html,
+body {
+  background: #fff !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.imdb-header,
+.imdb-footer,
+.footer__sign-in,
+.ipc-page-background--baseAlt,
+.ipc-page-section--baseAlt,
+.recently-viewed {
+  background-color: var(--sd-dark) !important;
+}
+
+.drawer__panel,
+.drawer__panelHeader {
+  background-color: #1c1c1c !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography
+
+   Roboto stays: a well-made grotesque shipping 400/500/600 as live webfonts,
+   which is the whole ladder this page needs, so SKILL.md rule 1 applies and
+   importing Inter would spend brand voice for nothing.
+
+   What changes is the setting. IPC tracks body at 0.5px and every 14px label
+   at 0.25px — at 14px that is +0.018em on text that is already dense.
+   -------------------------------------------------------------------------- */
+body,
+button,
+input,
+select,
+textarea,
+.ipc-title__text,
+.ipc-btn__text,
+.ipc-chip__text,
+.ipc-inline-list__item,
+.ipc-rating-star,
+.ipc-list-card,
+[data-testid="chart-layout-parent"],
+[data-testid="chart-layout-total-items"] {
+  letter-spacing: normal !important;
+}
+
+/* Page title. 36px/400 left the largest element on the page at body weight,
+   which is the one place a second weight is worth spending. */
+h1.ipc-title__text {
+  font-size: 32px !important;
+  font-weight: 600 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--sd-ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. The masthead
+
+   363px of chrome sat above the first row: title, subtitle, a full-width
+   progress bar, a count, three view toggles, a filter chip and a sort
+   control, each on its own band with 24-40px between them. On a 250-row list
+   that is 40% of the opening screen spent before the first film. The stack is
+   closed up so the first screen shows films.
+   -------------------------------------------------------------------------- */
+[data-testid="chart-layout-sidebar-title-container"] {
+  padding-top: 16px !important;
+}
+
+/* "0 OF 250 WATCHED" is capitals in the markup, not in CSS, so clearing the
+   transform would leave the shout. One sentence, no proper noun and no
+   acronym, so IMDb's own lowercase + ::first-letter pair recovers sentence
+   case safely. The 2px tracking goes with it. */
+[data-testid="watched-progress-text-wrapper"] {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--sd-ink-2) !important;
+  margin-top: 6px !important;
+}
+
+[data-testid="watched-progress-text-wrapper"] span {
+  text-transform: lowercase !important;
+}
+
+[data-testid="watched-progress-text-wrapper"] span::first-letter {
+  text-transform: uppercase !important;
+}
+
+/* Both progress bars read the accent-2 fill token, which is now black. A
+   376x12 black slab is the heaviest thing in the sidebar; 76% ink reads as a
+   filled bar without becoming a brick. The bar is chrome, not media, so it
+   goes neutral even though the datum beside it keeps its gold star. */
+.ipc-progress__fill {
+  fill: rgb(0 0 0 / 76%) !important;
+}
+
+.ipc-progress__bar {
+  fill: rgb(0 0 0 / 8%) !important;
+}
+
+/* The filter trigger shipped as a filled blue pill — the only filled control
+   in the toolbar and the loudest element in the opening screen, on an index
+   page that has no primary action to promote. It keeps a fill so that any
+   filled/unfilled state distinction survives, but a quiet one. */
+.ipc-chip--filled.ipc-chip[data-testid="filter-menu-button"],
+button.ipc-chip--filled {
+  background: rgb(0 0 0 / 6%) !important;
+  border-color: transparent !important;
+  color: var(--sd-ink) !important;
+}
+
+button.ipc-chip--filled:hover {
+  background: rgb(0 0 0 / 10%) !important;
+}
+
+/* The three view toggles are one control group, and the selected one is
+   marked by a ring as well as by hue. Taking the hue to ink leaves the ring
+   plus one rung of ink doing the work, which at 24px is the stronger of the
+   two signals. */
+#list-view-option-detailed,
+#list-view-option-grid,
+#list-view-option-compact {
+  color: var(--sd-ink-2) !important;
+}
+
+.ipc-icon-button--border {
+  border-color: var(--sd-rule) !important;
+  color: var(--sd-ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. The row
+
+   Structural change. `.cli-children` was a flex column: rank, title,
+   metadata, rating. Putting the rank on its own line above the title makes
+   every record read as a headed block rather than as an entry in a ranked
+   list, and it is the reason the text column ran to 110px against a 107px
+   poster. A two-column grid puts the ordinal where a numbered list puts it,
+   beside the thing it numbers, and the freed 22px becomes breathing room
+   inside a column that had one pixel of it.
+
+   Scoped to `.li-compact` so the detailed and grid views, which stack
+   different children, are untouched.
+   -------------------------------------------------------------------------- */
+.li-compact .cli-children {
+  display: grid !important;
+  grid-template-columns: 38px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+  align-content: center;
+  row-gap: 2px;
+}
+
+.li-compact .cli-children > [data-testid="title-list-item-ranking"] {
+  grid-area: 1 / 1;
+}
+
+.li-compact .cli-children > :not([data-testid="title-list-item-ranking"]) {
+  grid-column: 2;
+}
+
+/* The rank was a filled blue signpost with a skewed ::after tail — 250 of
+   them, the most repeated painted shape on the page, drawn for a number that
+   a numbered list expresses with a numeral. Tabular figures right-aligned in
+   a fixed column give every title the same left edge and every rank the same
+   right one, which is what the badge was failing to do. */
+[data-testid="title-list-item-ranking"].ipc-signpost {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  border-radius: 0 !important;
+  justify-content: flex-end !important;
+  color: var(--sd-ink-3) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-testid="title-list-item-ranking"].ipc-signpost::after,
+[data-testid="title-list-item-ranking"].ipc-signpost::before {
+  display: none !important;
+}
+
+[data-testid="title-list-item-ranking"] .ipc-signpost__text {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 19px !important;
+  color: var(--sd-ink-3) !important;
+}
+
+.cli-title .ipc-title__text,
+.cli-title h4.ipc-title__text {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  color: var(--sd-ink) !important;
+}
+
+.cli-title-metadata {
+  margin-top: 3px !important;
+}
+
+.cli-title-metadata .ipc-inline-list__item {
+  font-size: 13px !important;
+  color: var(--sd-ink-2) !important;
+}
+
+/* Row padding. IMDb spends it in two places — 2px on the <li> and 4px on its
+   inner container — which is the "set spacing in one place per axis" trap;
+   collapsed onto the <li> so one value controls row pitch. */
+li.ipc-metadata-list-summary-item {
+  padding: 6px 8px !important;
+}
+
+li.ipc-metadata-list-summary-item .ipc-metadata-list-summary-item__c {
+  padding: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. The rating, and the gold
+
+   The volume rule bites here, but not for the reason the arithmetic suggests.
+   250 stars at 14x11px cover 0.14% of the column, which by area alone is
+   nothing. What makes them read as the page's colour is that they are all at
+   the same x: one per row, in a single-file list, so 250 identical marks
+   stack into a dotted gold rule running the length of the page. Aligned
+   repetition reads as a line long before scattered repetition reads as
+   saturation.
+
+   The second half of the argument is that the star distinguishes nothing.
+   Every row has exactly one, always the same colour whether the score is 8.0
+   or 9.3 — it is a unit symbol, not an encoding — so removing the hue costs
+   no information. What it does cost is the fastest "this number is a rating"
+   cue in a dense scan, and that is paid back in weight: the score goes to
+   primary ink at 500 while the vote count drops a rung, which separates the
+   two numbers more sharply than one gold glyph did.
+
+   One star stays gold: the chart's own average, in the sidebar. On a title
+   page the aggregate figure is the film's rating; on a chart it is the
+   chart's. That is the single instance SKILL.md protects, and one gold mark
+   on an otherwise monochrome page does more identity work than 251 did.
+   -------------------------------------------------------------------------- */
+.cli-ratings-container .ipc-rating-star--rating {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--sd-ink) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.cli-ratings-container .ipc-rating-star--voteCount {
+  font-size: 13px !important;
+  color: var(--sd-ink-2) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* …except the one the chart is reporting about itself. */
+[data-testid="chart-layout-sidebar-insights-imdb"] .ipc-icon--star-inline {
+  color: #f5c518 !important;
+}
+
+/* Rate and Mark as watched were blue text buttons at the same size as the
+   score they sit beside; a per-row control used by a signed-in minority
+   should not be a peer of the row's primary datum. Both drop a rung. */
+.cli-ratings-container .ipc-rate-button,
+.cli-ratings-container .ipc-rating-star--rate,
+[data-testid^="inline-watched-button"],
+[data-testid^="inline-watched-button"] .ipc-btn__text {
+  color: var(--sd-ink-2) !important;
+  font-size: 13px !important;
+}
+
+[data-testid^="inline-watched-button"]:hover,
+.cli-ratings-container .ipc-rate-button:hover .ipc-rating-star--rate {
+  color: var(--sd-ink) !important;
+}
+
+/* The info disc is the least-used control in the row and was its only
+   circular filled target, at 48px against a 19px title. */
+.li-info-icon {
+  color: var(--sd-ink-3) !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 6px !important;
+}
+
+.li-info-icon:hover {
+  color: var(--sd-ink) !important;
+}
+
+.li-info-icon .ipc-icon {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Sidebar
+
+   Three chapter headings each carried a 4px gold bar and reserved a 12px
+   indent for it. The bar is decoration at the one place on the page where
+   space is cheap — the sidebar is 31,000px of rail beside a 250-row list — so
+   it goes and the indent goes with it, or every heading stays shunted right
+   of the content it belongs to.
+   -------------------------------------------------------------------------- */
+.ipc-title--subsection-title .ipc-title__text::before,
+.ipc-title--section-title .ipc-title__text::before {
+  display: none !important;
+}
+
+.ipc-title--subsection-title .ipc-title__text,
+.ipc-title--section-title .ipc-title__text {
+  padding-left: 0 !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Five chart cards, each drawn three times: a 1px border, a 12px radius and a
+   `0 0 1px rgba(0,0,0,.12)` shadow ring that survives zeroing the border. One
+   hairline between peers replaces four edges around each. Named as a trade —
+   space alone would need roughly 24px per card against the 8px they have, and
+   the rail is already the tallest thing on the page. */
+.ipc-list-card,
+.ipc-list-card--base,
+.ipc-list-card--border-line {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  margin-bottom: 0 !important;
+}
+
+.ipc-list-card--border-line {
+  border-bottom: 1px solid var(--sd-rule) !important;
+}
+
+/* The last card divides a list from empty space rather than from its next
+   peer. */
+.ipc-list-card--border-line:last-child {
+  border-bottom: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Media
+
+   Posters are the film, and once the chrome is neutral they are the only
+   colour on the page, so they keep every pixel of it. What changes is the
+   frame: a 12px radius on a 72px-wide thumbnail is a visibly rounded card,
+   and the same 8px the rest of the page now runs on reads as a photograph.
+   -------------------------------------------------------------------------- */
+.ipc-media--media-radius,
+.ipc-poster--media-radius,
+.ipc-media__img,
+.ipc-image {
+  border-radius: 8px !important;
+}
+
+/* The poster card's three-layer material shadow, on a white page where the
+   poster's own edge already bounds it. */
+.ipc-poster-card,
+.ipc-poster {
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. Links and buttons
+
+   Every link on this page sits in a list, a row, a nav or a card, where
+   position already says "link"; there is no running prose to underline. Hue
+   comes off and the underline arrives on hover instead of at rest.
+   -------------------------------------------------------------------------- */
+a,
+a:link,
+a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ipc-link--base:not(.ipc-link--inherit-color),
+.ipc-title-link-wrapper {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+a:hover .ipc-title__text,
+.ipc-title-link-wrapper:hover .ipc-title__text {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 0.18em !important;
+}
+
+.ipc-btn,
+.ipc-btn--button-radius {
+  border-radius: var(--ipt-buttonRadius) !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+}
+
+/* Round targets are a separate family from labelled buttons, not an
+   inconsistency with them. */
+.ipc-icon-button,
+.ipc-avatar {
+  border-radius: 50% !important;
+}
+
+/* Filter and sort chips keep their pill: tags and filters are the one family
+   the skill exempts from the shared button radius. */
+.ipc-chip {
+  border-radius: 999px !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. All-caps chrome
+
+   Written as a bare `*` and undone afterwards rather than as
+   `*:not(.sponsored_label)`, because :not() carries the specificity of its
+   argument and the exclusion form would outrank every later rule here.
+   -------------------------------------------------------------------------- */
+* {
+  text-transform: none !important;
+}
+
+.sponsored_label,
+.sponsored_label * {
+  text-transform: lowercase !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. Focus, selection, motion
+   -------------------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+label:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--sd-ink) !important;
+  outline-offset: 2px !important;
+}
+
+.imdb-header a:focus-visible,
+.imdb-header button:focus-visible,
+.imdb-header input:focus-visible,
+.imdb-header label:focus-visible,
+.imdb-footer a:focus-visible {
+  outline: 2px solid #fff !important;
+}
+
+::selection {
+  background: rgb(0 0 0 / 14%);
+}
+
+.imdb-header ::selection,
+.imdb-footer ::selection {
+  background: rgb(255 255 255 / 20%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
