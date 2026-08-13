@@ -14,7 +14,6 @@ const path = require('path');
 const { chromium } = require('playwright-core');
 const { resolveOrExit, fail } = require('./target');
 
-const ROOT = path.join(__dirname, '..');
 const INTER =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
 const UA =

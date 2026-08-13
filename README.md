@@ -8,13 +8,12 @@ Hacker News, before and after:
 
 ## Install
 
-The skill is `SKILL.md`, `websites.md`, and `scripts/` — nothing else in this repo is needed.
+The skill is `skills/scandinavian-design/`. Nothing else in this repo is needed.
 
 ```bash
 git clone https://github.com/ericzakariasson/scandinavian-design
 cd scandinavian-design
-mkdir -p ~/.cursor/skills/scandinavian-design
-cp -r SKILL.md websites.md scripts ~/.cursor/skills/scandinavian-design/
+cp -r skills/scandinavian-design ~/.cursor/skills/
 npm --prefix ~/.cursor/skills/scandinavian-design/scripts install
 ```
 
@@ -27,10 +26,11 @@ It is written for code you can change, so it edits tokens, components and markup
 Four verification steps are hard to judge by eye and ship as scripts. Each takes any URL, normally a route on your dev server:
 
 ```bash
-node scripts/lines.js  http://localhost:3000/pricing   # every rule the page paints, and what draws it
-node scripts/tints.js  http://localhost:3000/pricing   # colour that is not on the neutral ladder
+cd ~/.cursor/skills/scandinavian-design
+node scripts/lines.js   http://localhost:3000/pricing  # every rule the page paints, and what draws it
+node scripts/tints.js   http://localhost:3000/pricing  # colour that is not on the neutral ladder
 node scripts/density.js http://localhost:3000/pricing  # items per screen, before and after
-node scripts/bands.js  http://localhost:3000/pricing   # a long page in reviewable slices
+node scripts/bands.js   http://localhost:3000/pricing  # a long page in reviewable slices
 ```
 
 ## Eval

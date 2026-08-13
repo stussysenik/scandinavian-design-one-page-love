@@ -15,7 +15,21 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.join(__dirname, '..');
+// Walk up looking for the eval harness rather than assuming a fixed depth, so
+// the scripts work wherever the skill folder is copied to. An installed skill
+// has no demos/ above it, which is the correct outcome: URL mode only.
+function repoRoot(from = __dirname) {
+  let dir = from;
+  for (let i = 0; i < 6; i++) {
+    if (fs.existsSync(path.join(dir, 'demos', 'sites.json'))) return dir;
+    const up = path.dirname(dir);
+    if (up === dir) break;
+    dir = up;
+  }
+  return null;
+}
+
+const ROOT = repoRoot();
 
 function looksLikeUrl(arg) {
   return /^https?:\/\//i.test(arg) || /^localhost([:/]|$)/i.test(arg);
@@ -29,6 +43,7 @@ function resolve(arg) {
     return { url, name: url.replace(/^https?:\/\//, ''), theme: '', shared: '' };
   }
 
+  if (!ROOT) return null;
   const sitesPath = path.join(ROOT, 'demos', 'sites.json');
   if (!fs.existsSync(sitesPath)) return null;
 
@@ -77,4 +92,4 @@ function fail(err) {
   process.exit(1);
 }
 
-module.exports = { resolve, resolveOrExit, fail };
+module.exports = { resolve, resolveOrExit, fail, repoRoot };

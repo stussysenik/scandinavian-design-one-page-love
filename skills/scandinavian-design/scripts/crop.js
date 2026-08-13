@@ -6,7 +6,13 @@ const { chromium } = require('playwright-core');
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.join(__dirname, '..');
+const { repoRoot } = require('./target');
+
+const ROOT = repoRoot();
+if (!ROOT) {
+  console.error('This tool drives the eval harness and needs demos/sites.json above it.');
+  process.exit(1);
+}
 const SITES = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'demos/sites.json'), 'utf8')
 );
