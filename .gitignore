@@ -10,9 +10,11 @@ node_modules/
 *-full.png
 demos/*/bands/
 
-# Scratch probes agents write inside a demo folder while working.
-demos/*/_*.js
+# Scratch probes and one-off captures agents write inside a demo folder while
+# working. Anything prefixed with an underscore is working material.
+demos/*/_*
 
 # Demos dropped from the set. Their stylesheets are kept as a record of the
 # reasoning; their screenshots are not worth 110MB of history.
 demos/_retired/**/*.png
+.vercel

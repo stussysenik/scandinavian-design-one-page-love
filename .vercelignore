@@ -1,0 +1,11 @@
+# The deployment only needs the viewer and the images it renders.
+node_modules
+scripts
+demos/_retired
+demos/*/recon.json
+demos/*/recon.png
+demos/*/theme.css
+demos/*/bands
+*.md
+package.json
+package-lock.json
