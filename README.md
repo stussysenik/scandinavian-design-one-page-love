@@ -2,30 +2,25 @@
 
 A Cursor agent skill for applying a restrained Scandinavian visual system: black-and-white foundation, sans-serif type, generous spacing, and purposeful product imagery.
 
-Install by copying this folder into `~/.cursor/skills/scandinavian-design`, then invoke `/scandinavian-design`.
+Hacker News, before and after:
 
-See `SKILL.md` for the full system and `websites.md` for the fallback workflow when you only have CSS override access.
+<img src="demos/hn/desktop-before.png" width="49%"> <img src="demos/hn/desktop-after.png" width="49%">
 
-## Eval demos
+Ten sites are restyled this way under `demos/`. See them all at [scandinavian-design.vercel.app](https://scandinavian-design.vercel.app).
 
-Ten live sites under `demos/`, restyled with injected CSS and captured as before/after shots.
+## Use it
+
+Copy this folder to `~/.cursor/skills/scandinavian-design`, then invoke `/scandinavian-design`.
+
+`SKILL.md` is the system. `websites.md` covers the fallback for sites where you only have CSS override access.
+
+## Run the eval
 
 ```bash
 npm install
-npm run recon          # DOM digest + screenshot per site
-npm run snap           # desktop and mobile before/after
-npm run eval           # recon then snap
-npm run snap -- hn     # one site: node scripts/run-eval.js snap hn
+npm run eval           # recon, then before/after at desktop and mobile
+npm run snap -- hn     # one site
+npm run site           # comparison viewer on :4173
 ```
 
-Feedback on a design goes in `feedback.md` — say it in chat and it gets appended there.
-Asking for a skill update turns the accumulated notes into a proposed `SKILL.md` diff, and
-re-running the eval shows whether the rule change helped.
-
-Open the comparison site:
-
-```bash
-npm run site
-```
-
-Then visit http://localhost:4173. Before and after for each page, with desktop and mobile.
+`feedback.md` records what each demo taught the skill, including the claims that were checked and rejected.
