@@ -17,20 +17,6 @@ npm --prefix ~/.cursor/skills/scandinavian-design/scripts install
 
 Then invoke `/scandinavian-design` on the surface you want redesigned.
 
-## Use
-
-It is written for code you can change, so it edits tokens, components and markup rather than layering overrides on top. [`websites.md`](skills/scandinavian-design/websites.md) covers the narrower fallback for restyling a site you do not own.
-
-Four verification steps are hard to judge by eye and ship as scripts. Each takes any URL, normally a route on your dev server:
-
-```bash
-cd ~/.cursor/skills/scandinavian-design
-node scripts/lines.js   http://localhost:3000/pricing  # every rule the page paints, and what draws it
-node scripts/tints.js   http://localhost:3000/pricing  # colour that is not on the neutral ladder
-node scripts/density.js http://localhost:3000/pricing  # items per screen, before and after
-node scripts/bands.js   http://localhost:3000/pricing  # a long page in reviewable slices
-```
-
 ## Eval
 
 `demos/` holds ten live sites restyled through the CSS-override fallback, with before/after captures at desktop and mobile — the set the skill was tested and corrected against. Browse them at [scandinavian-design.vercel.app](https://scandinavian-design.vercel.app) or locally:
