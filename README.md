@@ -2,9 +2,7 @@
 
 A Cursor agent skill for applying a restrained Scandinavian visual system to a codebase: black-and-white foundation, sans-serif type, generous spacing, and purposeful product imagery.
 
-Hacker News, before and after:
-
-<img src="demos/hn/desktop-before.png" width="49%"> <img src="demos/hn/desktop-after.png" width="49%">
+![Hacker News, before and after](demos/hn/before-after.png)
 
 ## Install
 
@@ -21,7 +19,7 @@ Then invoke `/scandinavian-design` on the surface you want redesigned.
 
 ## Use
 
-It is written for code you can change, so it edits tokens, components and markup rather than layering overrides on top. `websites.md` covers the narrower fallback for restyling a site you do not own.
+It is written for code you can change, so it edits tokens, components and markup rather than layering overrides on top. [`websites.md`](skills/scandinavian-design/websites.md) covers the narrower fallback for restyling a site you do not own.
 
 Four verification steps are hard to judge by eye and ship as scripts. Each takes any URL, normally a route on your dev server:
 
