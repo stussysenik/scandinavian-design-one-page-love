@@ -518,36 +518,41 @@ li.ipc-metadata-list-summary-item .ipc-metadata-list-summary-item__c {
 /* --------------------------------------------------------------------------
    6. The rating, and the gold
 
-   The volume rule bites here, but not for the reason the arithmetic suggests.
-   250 stars at 14x11px cover 0.14% of the column, which by area alone is
-   nothing. What makes them read as the page's colour is that they are all at
-   the same x: one per row, in a single-file list, so 250 identical marks
-   stack into a dotted gold rule running the length of the page. Aligned
-   repetition reads as a line long before scattered repetition reads as
-   saturation.
+   The gold star is IMDb's brand mark, not an accent it happens to use. It is
+   the same yellow as the wordmark, it is what the product is recognised by,
+   and it means "IMDb rating" in a way no amount of weight substitutes for. So
+   it stays gold on all 250 rows, and the volume rule does not reach it: that
+   rule governs merchandising fills and state colours diluted by repetition,
+   and repetition is precisely how a signature mark does its work.
 
-   The second half of the argument is that the star distinguishes nothing.
-   Every row has exactly one, always the same colour whether the score is 8.0
-   or 9.3 — it is a unit symbol, not an encoding — so removing the hue costs
-   no information. What it does cost is the fastest "this number is a rating"
-   cue in a dense scan, and that is paid back in weight: the score goes to
-   primary ink at 500 while the vote count drops a rung, which separates the
-   two numbers more sharply than one gold glyph did.
+   An earlier pass neutralised the rows and kept one gold star in the sidebar,
+   reasoning from alignment — 250 marks at the same x stack into a dotted rule
+   down the page. That observation is true and worth keeping as a general
+   caution, but it is an argument about accents, and it should not have been
+   applied to the one element carrying the brand.
 
-   One star stays gold: the chart's own average, in the sidebar. On a title
-   page the aggregate figure is the film's rating; on a chart it is the
-   chart's. That is the single instance SKILL.md protects, and one gold mark
-   on an otherwise monochrome page does more identity work than 251 did.
+   What the row does keep from that pass is the typographic separation: the
+   score at primary ink and weight 500 against the vote count a rung below, so
+   the two numbers are told apart by hierarchy rather than relying on the star
+   to do it. The star is identity; the weight is the reading order.
    -------------------------------------------------------------------------- */
-/* The star glyph is painted by a rule on the icon itself, not only by the
-   accent-1 token the wrapper reads, so retargeting the token turned the score
-   grey and left 250 gold stars beside it. Both halves have to be named. */
-.ipc-rating-star--base.ipc-rating-star--imdb .ipc-icon,
+/* The rate / user stars are controls rather than the rating datum — an empty
+   outline you click. Those go to ink so the row has one gold mark, the score's,
+   and the interactive ones sit on the same ladder as the buttons beside them. */
 .ipc-rating-star--base.ipc-rating-star--rate,
 .ipc-rating-star--base.ipc-rating-star--rate .ipc-icon,
 .ipc-rating-star--base.ipc-rating-star--currentUser .ipc-icon,
 .ipc-rating-star--base.ipc-rating-star--otherUser .ipc-icon {
   color: var(--sd-ink-2) !important;
+  fill: currentColor !important;
+}
+
+/* The IMDb rating star keeps the brand gold, on every row. The glyph is painted
+   by a rule on the icon itself as well as by the accent-1 token the wrapper
+   reads, and the token was retargeted upstream, so the colour has to be
+   restated here by name. */
+.ipc-rating-star--base.ipc-rating-star--imdb .ipc-icon {
+  color: #f5c518 !important;
   fill: currentColor !important;
 }
 
@@ -572,15 +577,10 @@ li.ipc-metadata-list-summary-item .ipc-metadata-list-summary-item__c {
   min-width: 80px !important;
 }
 
-/* …except the one the chart is reporting about itself. Written after the
-   neutralising rule and with an element-free but deeper selector so it wins on
-   weight rather than on source order.
-
-   Keeping the gold here obliges the figure to look like the page's headline
-   number, which it did not: an 18px/600 label with a 14px value beside it,
-   both a rung darker than the chapter heading above them. The label drops and
-   the number takes the size, so the one spot of signature colour sits on
-   something that reads as a datum rather than as a list item. */
+/* The sidebar's own average carries the same gold as the rows. It keeps the
+   typographic promotion from the earlier pass — the label drops and the number
+   takes the size — because the chart's aggregate should read as a figure rather
+   than as another list item, regardless of what colour the rows are. */
 [data-testid="chart-layout-sidebar-insights-imdb"]
   .ipc-rating-star--imdb
   .ipc-icon {

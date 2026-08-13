@@ -20,6 +20,36 @@ re-renders all four so you can see whether the change helped or broke something 
 
 ## Open
 
+### 13 Aug 2026 — IMDb gold: the volume rule overreached, corrected
+
+**Feedback:** we can't change the IMDb gold.
+
+Correct, and this is the second time the same class of mistake has been caught by the same
+person — the first was the Hacker News orange. The gold star is IMDb's brand mark: the same
+yellow as the wordmark, the thing the product is recognised by, and the reason a number on
+that page reads as a rating at all. *Restored on all 250 rows. The interactive Rate star stays
+neutral, because that one is a control rather than the datum.*
+
+**The rule was wrong, not just its application.** I wrote "a signature colour attaches to the
+product's own primary datum… and it survives at one instance," which reads as rationing. That
+is exactly backwards for a brand mark: repetition is how a signature mark works, and a rule
+that ends in "so we removed the thing the product is recognised by" has gone wrong further up.
+*Rewritten: the signature datum colour stays wherever the datum appears, and is rationed only
+where the same hue has spread onto things that are not the datum — a decorative bar, a
+promotional flash, a chart series borrowing the brand's colour.*
+
+**The volume rule now names its own limit.** It governs merchandising fills and state colours,
+which lose meaning when everything carries them. It does not reach brand marks. The alignment
+observation from the last pass — that a mark repeated at one x reads as a rule rather than as
+dots — is still true and still worth keeping, but it is an argument about accents and I let it
+be applied to the one element carrying the identity.
+
+Worth recording as a pattern: three of the sharpest corrections in this project have been the
+same shape. The skill produces a locally defensible argument, follows it to a conclusion that
+damages the product's identity, and the argument is only visibly wrong at the end. HN's orange,
+the logos-as-chrome line, and now this. A rule that can conclude "delete the brand" needs its
+exception written into the rule rather than left to judgment.
+
 ### 13 Aug 2026 — IMDb Top 250, and two more bugs in my own tooling
 
 The set is complete at ten with all sites verified. This last report found two tools I wrote
