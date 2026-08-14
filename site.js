@@ -170,19 +170,19 @@ renderNav();
 renderStage();
 
 const INSTALL_COMMAND = "npx skills add ericzakariasson/scandinavian-design";
-const installBtn = document.getElementById("install-skill");
+const installCmd = document.getElementById("install-cmd");
 let copiedTimer = 0;
 
-installBtn.addEventListener("click", async () => {
+installCmd.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(INSTALL_COMMAND);
   } catch {
     return;
   }
 
-  installBtn.textContent = "Copied";
+  installCmd.textContent = "Copied";
   window.clearTimeout(copiedTimer);
   copiedTimer = window.setTimeout(() => {
-    installBtn.textContent = "Install skill";
+    installCmd.textContent = INSTALL_COMMAND;
   }, 1600);
 });
