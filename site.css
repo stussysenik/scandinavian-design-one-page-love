@@ -55,6 +55,10 @@ button {
 /* No rules anywhere in the chrome. The masthead, the site list and the stage are
    separated by space, which is enough on a page with three regions. */
 .masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 48px;
   padding: 40px 48px 32px;
 }
 
@@ -64,6 +68,47 @@ button {
 h1 {
   font-size: 22px;
   font-weight: 400;
+}
+
+/* Attribution and the install action sit in the masthead as type, not as a
+   toolbar. Space between them and the title is the only separator. */
+.masthead-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+
+.masthead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.byline {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.byline:hover {
+  color: var(--ink);
+}
+
+.install {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.install-cmd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
 }
 
 .shell {
@@ -264,6 +309,20 @@ figcaption {
   .stage {
     padding-left: 0;
     padding-right: 24px;
+  }
+
+  /* Title first, then the byline and install action — they must not share a
+     row with the name of the page on a narrow canvas. */
+  .masthead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .masthead-meta,
+  .masthead-actions {
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
   }
 
   .shell {

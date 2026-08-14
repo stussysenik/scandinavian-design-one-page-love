@@ -6,6 +6,8 @@ A Cursor agent skill for applying a restrained Scandinavian visual system to a c
 
 ## Install
 
+Install with `npx skills add ericzakariasson/scandinavian-design`.
+
 The skill is `skills/scandinavian-design/`. Nothing else in this repo is needed.
 
 ```bash
