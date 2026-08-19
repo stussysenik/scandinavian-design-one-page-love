@@ -8,7 +8,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { FLIP_FRAMES, SCAN_FRAMES, SLABS, type SiteId } from "./constants";
+import { SCAN_FRAMES, type SiteId } from "./constants";
 
 export const ScanRewrite: React.FC<{ siteId: SiteId }> = ({ siteId }) => {
   const frame = useCurrentFrame();
@@ -17,7 +17,9 @@ export const ScanRewrite: React.FC<{ siteId: SiteId }> = ({ siteId }) => {
   const scanX = interpolate(frame, [0, SCAN_FRAMES], [0, width], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.poly(4)),
   });
+  const scanEdge = Math.round(scanX);
 
   const scanOpacity = interpolate(
     frame,
@@ -45,55 +47,33 @@ export const ScanRewrite: React.FC<{ siteId: SiteId }> = ({ siteId }) => {
         }}
       />
 
-      {SLABS.map((slab, index) => {
-        const top = Math.round(slab.top * height);
-        const bottom =
-          index === SLABS.length - 1
-            ? height
-            : Math.round((slab.top + slab.height) * height);
-        const bandHeight = bottom - top;
-        const flipStart = slab.flipAt * SCAN_FRAMES;
-        const flip = interpolate(frame, [flipStart, flipStart + FLIP_FRAMES], [0, 1], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-          easing: Easing.out(Easing.cubic),
-        });
-
-        if (flip <= 0) {
-          return null;
-        }
-
-        return (
-          <div
-            key={slab.id}
-            style={{
-              position: "absolute",
-              top,
-              left: 0,
-              width: scanX,
-              height: bandHeight * flip,
-              overflow: "hidden",
-            }}
-          >
-            <Img
-              src={afterSrc}
-              style={{
-                position: "absolute",
-                top: -top,
-                left: 0,
-                width,
-                height,
-                objectFit: "fill",
-              }}
-            />
-          </div>
-        );
-      })}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: scanEdge,
+          height: "100%",
+          overflow: "hidden",
+        }}
+      >
+        <Img
+          src={afterSrc}
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width,
+            height,
+            objectFit: "fill",
+          }}
+        />
+      </div>
 
       <div
         style={{
           position: "absolute",
-          left: Math.round(scanX),
+          left: scanEdge,
           top: 0,
           width: 2,
           height: "100%",
