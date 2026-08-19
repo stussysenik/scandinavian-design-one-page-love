@@ -1,6 +1,8 @@
 node_modules/
 .DS_Store
 .env*
+out/
+.remotion/
 
 # Verification artifacts, not deliverables. The gallery renders the fold pair;
 # these are the full-page and sliced captures an agent reads while working, and

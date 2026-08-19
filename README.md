@@ -26,6 +26,8 @@ Then invoke `/scandinavian-design` on the surface you want redesigned.
 ```bash
 npm install && npm run eval   # re-capture everything
 npm run site                  # viewer on :4173
+npm run showcase              # Remotion studio — scan-and-slab rewrite
+npm run showcase:render       # write showcase.mp4 for the landing page
 ```
 
 `feedback.md` records what each demo taught the skill, including the claims that were checked and rejected.

@@ -169,6 +169,24 @@ readHash();
 renderNav();
 renderStage();
 
+const showcaseVideo = document.getElementById("showcase-video");
+if (showcaseVideo instanceof HTMLVideoElement) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const syncMotion = () => {
+    if (reduceMotion.matches) {
+      showcaseVideo.pause();
+    } else if (showcaseVideo.paused && showcaseVideo.autoplay) {
+      showcaseVideo.play().catch(() => {});
+    }
+  };
+  syncMotion();
+  reduceMotion.addEventListener("change", syncMotion);
+  showcaseVideo.addEventListener("click", () => {
+    if (showcaseVideo.paused) showcaseVideo.play();
+    else showcaseVideo.pause();
+  });
+}
+
 const INSTALL_COMMAND = "npx skills add ericzakariasson/scandinavian-design";
 const installCmd = document.getElementById("install-cmd");
 let copiedTimer = 0;
