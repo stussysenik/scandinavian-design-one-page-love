@@ -2,7 +2,9 @@
 
 A Cursor agent skill for applying a restrained Scandinavian visual system to a codebase: black-and-white foundation, sans-serif type, generous spacing, and purposeful product imagery.
 
-![Hacker News, before and after](demos/hn/before-after.png)
+![Scandinavian design showcase](showcase.gif)
+
+Ten sites, before rewritten into after.
 
 ## Install
 

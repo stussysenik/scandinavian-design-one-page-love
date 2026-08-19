@@ -44,7 +44,7 @@ const SITES = [
   {
     id: "yahoo-finance",
     name: "Yahoo Finance",
-    url: "https://finance.yahoo.com/quote/AAPL/",
+    url: "https://finance.yahoo.com/quote/SPCX/",
     role: "Stress · dense data",
     note: "Neutral chrome. Up and down keep their colour.",
   },
