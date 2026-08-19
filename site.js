@@ -175,9 +175,9 @@ if (showcaseVideo instanceof HTMLVideoElement) {
   const syncMotion = () => {
     if (reduceMotion.matches) {
       showcaseVideo.pause();
-    } else if (showcaseVideo.paused && showcaseVideo.autoplay) {
-      showcaseVideo.play().catch(() => {});
+      return;
     }
+    showcaseVideo.play().catch(() => {});
   };
   syncMotion();
   reduceMotion.addEventListener("change", syncMotion);
