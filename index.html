@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="site.css" />
   </head>
   <body>
-    <header class="masthead">
+    <header class="masthead" id="top">
       <div class="masthead-brand">
         <h1>/scandinavian-design</h1>
         <button type="button" class="install-cmd" id="install-cmd" aria-live="polite">
@@ -26,18 +26,29 @@
       </div>
     </header>
 
+    <div class="masthead masthead-compact" id="masthead-compact" hidden inert aria-hidden="true">
+      <div class="masthead-brand">
+        <p class="masthead-title">/scandinavian-design</p>
+        <button type="button" class="install-cmd" aria-live="polite">
+          npx skills add ericzakariasson/scandinavian-design
+        </button>
+      </div>
+      <div class="byline-group">
+        <a class="byline" href="https://x.com/ericzakariasson">@ericzakariasson</a>
+        <a class="byline" href="https://github.com/ericzakariasson/scandinavian-design" target="_blank" rel="noopener noreferrer">github</a>
+      </div>
+    </div>
+
     <div class="shell">
       <nav class="sites" aria-label="Pages">
-        <p class="nav-label">Pages</p>
-        <ol id="site-list"></ol>
-        <div class="toolbar">
-          <div class="toolbar-controls">
-            <div class="seg" role="group" aria-label="Viewport">
-              <button type="button" id="btn-desktop" aria-pressed="true">Desktop</button>
-              <button type="button" id="btn-mobile" aria-pressed="false">Mobile</button>
-            </div>
+        <div class="nav-head">
+          <p class="nav-label">Pages</p>
+          <div class="seg" role="group" aria-label="Viewport">
+            <button type="button" id="btn-desktop" aria-pressed="true">Desktop</button>
+            <button type="button" id="btn-mobile" aria-pressed="false">Mobile</button>
           </div>
         </div>
+        <ol id="site-list"></ol>
       </nav>
 
       <main class="stage">
@@ -45,6 +56,9 @@
           Arrow keys move between pages. D and M switch desktop and mobile.
         </p>
         <div id="gallery"></div>
+        <p class="to-top">
+          <a href="#top" id="to-top">Go to top</a>
+        </p>
       </main>
     </div>
 

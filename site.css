@@ -9,6 +9,8 @@
   --pressed: rgb(0 0 0 / 9%);
   --fill: rgb(0 0 0 / 4%);
   --radius: 8px;
+  --header-height: 0px;
+  --nav-height: 0px;
 }
 
 * {
@@ -53,7 +55,9 @@ button {
 }
 
 /* No rules anywhere in the chrome. The masthead, the site list and the stage are
-   separated by space, which is enough on a page with three regions. */
+   separated by space, which is enough on a page with three regions. The compact
+   bar is the exception: once it overlays the gallery it needs a hairline so the
+   captures do not run into the type. */
 .masthead {
   display: flex;
   align-items: flex-start;
@@ -61,6 +65,7 @@ button {
   gap: 16px 48px;
   padding: 40px 48px 32px;
   min-width: 0;
+  background: var(--canvas);
 }
 
 /* The masthead is a label, not a headline — it names the page and then gets out
@@ -113,6 +118,46 @@ h1 {
   color: var(--ink-2);
 }
 
+/* The large intro stays in flow and scrolls away. This bar is a quieter copy
+   that pins to the top once that intro has left — same title, command, and
+   bylines, less padding and type. */
+.masthead-compact {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  align-items: center;
+  gap: 12px 32px;
+  padding: 10px 48px;
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.masthead-compact.is-visible {
+  display: flex;
+}
+
+.masthead-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.masthead-compact .masthead-brand {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+
+.masthead-compact .install-cmd,
+.masthead-compact .byline {
+  font-size: 12px;
+}
+
 .shell {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -121,19 +166,30 @@ h1 {
 }
 
 .sites {
+  display: flex;
+  flex-direction: column;
   position: sticky;
-  top: 0;
+  top: var(--header-height);
   z-index: 4;
   align-self: start;
-  max-height: 100vh;
-  overflow: auto;
+  max-height: calc(100vh - var(--header-height));
+  overflow: hidden;
   padding: 24px 24px 48px 48px;
   min-width: 0;
   background: var(--canvas);
 }
 
+.nav-head {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
 .nav-label {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 13px;
   font-weight: 500;
   color: var(--ink-3);
@@ -141,8 +197,11 @@ h1 {
 
 .sites ol {
   list-style: none;
+  flex: 1 1 auto;
+  min-height: 0;
   margin: 0;
   padding: 0;
+  overflow: auto;
 }
 
 .sites li + li {
@@ -174,12 +233,6 @@ h1 {
   min-width: 0;
 }
 
-.toolbar {
-  display: flex;
-  align-items: center;
-  margin-top: 28px;
-}
-
 .hint {
   margin: 0 0 24px;
   font-size: 13px;
@@ -191,7 +244,7 @@ h2 {
 }
 
 .site {
-  scroll-margin-top: 24px;
+  scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
 .site + .site {
@@ -202,11 +255,19 @@ h2 {
   margin-bottom: 24px;
 }
 
-.toolbar-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
+.to-top {
+  margin: 96px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.to-top a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.to-top a:hover {
+  color: var(--ink);
 }
 
 /* Inverted from the usual segmented control: no track, and the selected segment
@@ -215,6 +276,8 @@ h2 {
    only surface left. */
 .seg {
   display: flex;
+  flex: 0 0 auto;
+  margin-inline: -2px;
   padding: 2px;
 }
 
@@ -256,13 +319,6 @@ figure {
   margin: 0;
   min-width: 0;
   max-width: 100%;
-}
-
-figcaption {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-3);
-  margin-bottom: 8px;
 }
 
 /* The captures carry their own edges — a frame around them was a second border
@@ -346,30 +402,52 @@ figcaption {
     padding-bottom: 16px;
   }
 
+  .masthead-compact {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .masthead-compact .masthead-brand {
+    flex-direction: column;
+    gap: 2px;
+  }
+
   .shell {
     grid-template-columns: 1fr;
   }
 
   /* Full-bleed chip bar: the scroller reaches the viewport edges, chips move
-     inside it. First and last chips still inset via the list's own padding. */
+     inside it. First and last chips still inset via the list's own padding.
+     Compact header height is reserved so the bar sits under it, not through it. */
   .sites {
     padding: 8px 0 12px;
     max-height: none;
     overflow: visible;
   }
 
-  .nav-label {
+  .nav-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 4px;
     padding: 0 24px;
   }
 
   .sites ol {
     display: flex;
+    flex: 0 0 auto;
     gap: 4px;
     width: 100%;
     min-width: 0;
     max-width: 100%;
     padding: 0 24px;
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -395,17 +473,15 @@ figcaption {
   }
 
   .site {
-    scroll-margin-top: 132px;
+    scroll-margin-top: calc(var(--header-height) + var(--nav-height) + 12px);
   }
 
   .site + .site {
     margin-top: 72px;
   }
 
-  .toolbar {
-    margin-top: 8px;
-    padding: 0 24px;
-    justify-content: flex-end;
+  .to-top {
+    margin-top: 72px;
   }
 
   .seg button {

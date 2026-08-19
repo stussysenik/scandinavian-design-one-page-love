@@ -74,9 +74,13 @@ const SITES = [
 const list = document.getElementById("site-list");
 const gallery = document.getElementById("gallery");
 const nav = document.querySelector(".sites");
+const masthead = document.getElementById("top");
+const compact = document.getElementById("masthead-compact");
 const btnDesktop = document.getElementById("btn-desktop");
 const btnMobile = document.getElementById("btn-mobile");
+const toTop = document.getElementById("to-top");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const narrowNav = window.matchMedia("(max-width: 960px)");
 
 const state = {
   id: SITES[0].id,
@@ -86,6 +90,7 @@ const state = {
 let observer;
 let scrollingTo = "";
 let settleTimer = 0;
+let goToToken = 0;
 
 function siteById(id) {
   return SITES.find((site) => site.id === id);
@@ -170,14 +175,12 @@ function setShot(img, site, which) {
 
 function figureFor(site, which) {
   const figure = document.createElement("figure");
-  const caption = document.createElement("figcaption");
-  caption.textContent = which === "before" ? "Before" : "After";
   const frame = document.createElement("div");
   frame.className = "frame";
   const img = document.createElement("img");
   img.decoding = "async";
   frame.append(img);
-  figure.append(caption, frame);
+  figure.append(frame);
   setShot(img, site, which);
   return figure;
 }
@@ -224,14 +227,40 @@ function setCurrent(id) {
   syncHash();
 }
 
+function headerOffset() {
+  if (!compact.classList.contains("is-visible")) return 0;
+  return Math.round(compact.getBoundingClientRect().height);
+}
+
+function syncChromeOffsets() {
+  const header = headerOffset();
+  const navH = narrowNav.matches ? Math.round(nav.getBoundingClientRect().height) : 0;
+  document.documentElement.style.setProperty("--header-height", `${header}px`);
+  document.documentElement.style.setProperty("--nav-height", `${navH}px`);
+}
+
+function setCompact(on) {
+  if (compact.classList.contains("is-visible") === on) {
+    syncChromeOffsets();
+    return;
+  }
+  compact.hidden = !on;
+  compact.classList.toggle("is-visible", on);
+  compact.setAttribute("aria-hidden", String(!on));
+  compact.toggleAttribute("inert", !on);
+  syncChromeOffsets();
+  observeSites();
+}
+
 function spyY() {
   // On narrow screens the chip bar overlays the gallery, so the spy line sits
-  // just below it. On desktop the sidebar is beside the content and must not
+  // just below it. On desktop the compact bar overlays the gallery when the
+  // intro has scrolled away; the sidebar is beside the content and must not
   // push the line down to the bottom of the list.
-  if (window.matchMedia("(max-width: 960px)").matches) {
+  if (narrowNav.matches) {
     return Math.max(nav.getBoundingClientRect().bottom, 0) + 24;
   }
-  return 48;
+  return headerOffset() + 24;
 }
 
 function sectionAtSpy() {
@@ -251,8 +280,8 @@ function observeSites() {
   if (!sections.length) return;
 
   const top = window.matchMedia("(max-width: 960px)").matches
-    ? Math.max(0, Math.round(nav.getBoundingClientRect().height))
-    : 48;
+    ? Math.max(0, Math.round(nav.getBoundingClientRect().bottom))
+    : headerOffset() + 24;
   observer = new IntersectionObserver(
     () => {
       if (scrollingTo) return;
@@ -267,12 +296,20 @@ function observeSites() {
   sections.forEach((section) => observer.observe(section));
 }
 
-function unlockSpy() {
+function unlockSpy(token) {
   window.clearTimeout(settleTimer);
-  settleTimer = window.setTimeout(() => {
+  let lastY = window.scrollY;
+  const settle = () => {
+    if (token !== goToToken) return;
+    if (window.scrollY !== lastY) {
+      lastY = window.scrollY;
+      settleTimer = window.setTimeout(settle, 140);
+      return;
+    }
     scrollingTo = "";
     setCurrent(sectionAtSpy());
-  }, 140);
+  };
+  settleTimer = window.setTimeout(settle, 140);
 }
 
 function whenImagesReady(root) {
@@ -293,6 +330,8 @@ function goTo(id, instant = false) {
   if (!section) return;
   const from = siteIndex(state.id);
   const to = siteIndex(id);
+  const token = ++goToToken;
+  window.clearTimeout(settleTimer);
   scrollingTo = id;
   setCurrent(id);
   syncHash();
@@ -303,9 +342,21 @@ function goTo(id, instant = false) {
   const ready = adjacent ? whenImagesReady(section) : whenImagesReady(gallery);
   jump();
   ready.then(() => {
+    if (token !== goToToken) return;
     jump();
-    unlockSpy();
+    unlockSpy(token);
   });
+}
+
+function goToTop(event) {
+  event.preventDefault();
+  const token = ++goToToken;
+  window.clearTimeout(settleTimer);
+  scrollingTo = SITES[0].id;
+  setCurrent(SITES[0].id);
+  const behavior = reduceMotion.matches ? "auto" : "smooth";
+  window.scrollTo({ top: 0, behavior });
+  unlockSpy(token);
 }
 
 function setViewport(viewport) {
@@ -315,6 +366,7 @@ function setViewport(viewport) {
 
 btnDesktop.addEventListener("click", () => setViewport("desktop"));
 btnMobile.addEventListener("click", () => setViewport("mobile"));
+toTop.addEventListener("click", goToTop);
 
 document.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement) return;
@@ -355,6 +407,7 @@ window.addEventListener("scrollend", () => {
 });
 
 window.addEventListener("resize", () => {
+  syncChromeOffsets();
   observeSites();
   revealCurrentChip();
 });
@@ -367,6 +420,7 @@ if (location.hash) {
 renderGallery();
 renderNav();
 syncViewport();
+syncChromeOffsets();
 observeSites();
 if (siteById(initialHash) && initialHash !== SITES[0].id) {
   goTo(initialHash, true);
@@ -374,20 +428,42 @@ if (siteById(initialHash) && initialHash !== SITES[0].id) {
 }
 if (document.fonts?.ready) document.fonts.ready.then(revealCurrentChip);
 
+new IntersectionObserver(
+  ([entry]) => {
+    setCompact(!entry.isIntersecting);
+  },
+  { threshold: 0 }
+).observe(masthead);
+
+new ResizeObserver(() => {
+  syncChromeOffsets();
+}).observe(compact);
+
+new ResizeObserver(() => {
+  syncChromeOffsets();
+  if (narrowNav.matches) observeSites();
+}).observe(nav);
+
 const INSTALL_COMMAND = "npx skills add ericzakariasson/scandinavian-design";
-const installCmd = document.getElementById("install-cmd");
+const installButtons = [...document.querySelectorAll(".install-cmd")];
 let copiedTimer = 0;
 
-installCmd.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(INSTALL_COMMAND);
-  } catch {
-    return;
-  }
+installButtons.forEach((button) => {
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(INSTALL_COMMAND);
+    } catch {
+      return;
+    }
 
-  installCmd.textContent = "Copied";
-  window.clearTimeout(copiedTimer);
-  copiedTimer = window.setTimeout(() => {
-    installCmd.textContent = INSTALL_COMMAND;
-  }, 1600);
+    installButtons.forEach((cmd) => {
+      cmd.textContent = "Copied";
+    });
+    window.clearTimeout(copiedTimer);
+    copiedTimer = window.setTimeout(() => {
+      installButtons.forEach((cmd) => {
+        cmd.textContent = INSTALL_COMMAND;
+      });
+    }, 1600);
+  });
 });
