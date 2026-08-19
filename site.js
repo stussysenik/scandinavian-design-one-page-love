@@ -144,7 +144,10 @@ function syncHash() {
   if (location.hash === nextHash) return;
   const y = window.scrollY;
   history.replaceState(null, "", nextHash);
-  if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+  window.scrollTo(0, y);
+  requestAnimationFrame(() => {
+    if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+  });
 }
 
 function revealCurrentChip() {
@@ -248,6 +251,8 @@ function setCompact(on) {
   compact.classList.toggle("is-visible", on);
   compact.setAttribute("aria-hidden", String(!on));
   compact.toggleAttribute("inert", !on);
+  masthead.toggleAttribute("inert", on);
+  masthead.setAttribute("aria-hidden", String(on));
   syncChromeOffsets();
   observeSites();
 }
@@ -307,6 +312,14 @@ function unlockSpy(token) {
       return;
     }
     scrollingTo = "";
+    if (window.scrollY < 8) {
+      state.id = SITES[0].id;
+      syncNav();
+      const y = window.scrollY;
+      history.replaceState(null, "", location.pathname + location.search);
+      window.scrollTo(0, 0);
+      return;
+    }
     setCurrent(sectionAtSpy());
   };
   settleTimer = window.setTimeout(settle, 140);
@@ -352,8 +365,7 @@ function goToTop(event) {
   event.preventDefault();
   const token = ++goToToken;
   window.clearTimeout(settleTimer);
-  scrollingTo = SITES[0].id;
-  setCurrent(SITES[0].id);
+  scrollingTo = "__top__";
   const behavior = reduceMotion.matches ? "auto" : "smooth";
   window.scrollTo({ top: 0, behavior });
   unlockSpy(token);
