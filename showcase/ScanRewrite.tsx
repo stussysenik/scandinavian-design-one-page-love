@@ -10,7 +10,7 @@ import {
 } from "remotion";
 import { PUSH_FRAMES, SCAN_FRAMES, SITE_FRAMES, type SiteId } from "./constants";
 
-const moveEasing = Easing.inOut(Easing.poly(4));
+const magneticEase = Easing.inOut(Easing.poly(8));
 
 export const ScanRewrite: React.FC<{
   siteId: SiteId;
@@ -26,7 +26,7 @@ export const ScanRewrite: React.FC<{
   const scanX = interpolate(frame - enterFrames, [0, SCAN_FRAMES], [0, width], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: moveEasing,
+    easing: magneticEase,
   });
   const scanEdge = Math.round(scanX);
 
@@ -35,7 +35,7 @@ export const ScanRewrite: React.FC<{
     translateY = interpolate(frame, [0, enterFrames], [height, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: moveEasing,
+      easing: magneticEase,
     });
   } else if (exit && frame >= exitStart) {
     translateY = interpolate(
@@ -45,7 +45,7 @@ export const ScanRewrite: React.FC<{
       {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
-        easing: moveEasing,
+        easing: magneticEase,
       },
     );
   }

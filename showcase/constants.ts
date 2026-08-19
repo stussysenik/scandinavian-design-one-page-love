@@ -19,7 +19,7 @@ export const HEIGHT = 1200;
 
 export const SCAN_SECONDS = 1.05;
 export const HOLD_SECONDS = 1.5;
-export const PUSH_SECONDS = 0.5;
+export const PUSH_SECONDS = 0.38;
 
 export const SCAN_FRAMES = Math.round(SCAN_SECONDS * FPS);
 export const HOLD_FRAMES = Math.round(HOLD_SECONDS * FPS);
