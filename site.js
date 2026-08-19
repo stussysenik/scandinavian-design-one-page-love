@@ -114,6 +114,7 @@ function renderNav() {
       link.addEventListener("click", (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
+        event.stopPropagation();
         goTo(site.id);
       });
       li.append(link);
@@ -131,8 +132,14 @@ function syncNav() {
     else link.removeAttribute("aria-current");
   });
   revealCurrentChip();
+}
+
+function syncHash() {
   const nextHash = `#${state.id}`;
-  if (location.hash !== nextHash) history.replaceState(null, "", nextHash);
+  if (location.hash === nextHash) return;
+  const y = window.scrollY;
+  history.replaceState(null, "", nextHash);
+  if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
 }
 
 function revealCurrentChip() {
@@ -161,7 +168,7 @@ function setShot(img, site, which) {
   img.src = shot(site, which);
 }
 
-function figureFor(site, which, eager) {
+function figureFor(site, which) {
   const figure = document.createElement("figure");
   const caption = document.createElement("figcaption");
   caption.textContent = which === "before" ? "Before" : "After";
@@ -169,7 +176,6 @@ function figureFor(site, which, eager) {
   frame.className = "frame";
   const img = document.createElement("img");
   img.decoding = "async";
-  img.loading = eager ? "eager" : "lazy";
   frame.append(img);
   figure.append(caption, frame);
   setShot(img, site, which);
@@ -177,7 +183,6 @@ function figureFor(site, which, eager) {
 }
 
 function renderGallery() {
-  const hashId = location.hash.replace(/^#/, "");
   gallery.replaceChildren(
     ...SITES.map((site) => {
       const section = document.createElement("section");
@@ -187,8 +192,7 @@ function renderGallery() {
       heading.textContent = site.name;
       const compare = document.createElement("div");
       compare.className = "compare";
-      const eager = site.id === hashId || site.id === SITES[0].id;
-      compare.append(figureFor(site, "before", eager), figureFor(site, "after", eager));
+      compare.append(figureFor(site, "before"), figureFor(site, "after"));
       section.append(heading, compare);
       return section;
     })
@@ -217,6 +221,7 @@ function setCurrent(id) {
   }
   state.id = id;
   syncNav();
+  syncHash();
 }
 
 function spyY() {
@@ -237,9 +242,6 @@ function sectionAtSpy() {
     if (!section) continue;
     if (section.getBoundingClientRect().top <= y) current = site.id;
   }
-  const scrolled = window.scrollY + window.innerHeight;
-  const max = document.documentElement.scrollHeight;
-  if (scrolled >= max - 2) current = SITES[SITES.length - 1].id;
   return current;
 }
 
@@ -273,14 +275,37 @@ function unlockSpy() {
   }, 140);
 }
 
+function whenImagesReady(root) {
+  const imgs = [...root.querySelectorAll("img")];
+  return Promise.all(
+    imgs.map((img) => {
+      if (img.complete) return Promise.resolve();
+      return new Promise((resolve) => {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+      });
+    })
+  );
+}
+
 function goTo(id, instant = false) {
   const section = document.getElementById(id);
   if (!section) return;
+  const from = siteIndex(state.id);
+  const to = siteIndex(id);
   scrollingTo = id;
   setCurrent(id);
-  const behavior = instant || reduceMotion.matches ? "auto" : "smooth";
-  section.scrollIntoView({ behavior, block: "start" });
-  unlockSpy();
+  syncHash();
+  const adjacent = from >= 0 && Math.abs(to - from) === 1;
+  const behavior =
+    instant || reduceMotion.matches || !adjacent ? "auto" : "smooth";
+  const jump = () => section.scrollIntoView({ behavior, block: "start" });
+  const ready = adjacent ? whenImagesReady(section) : whenImagesReady(gallery);
+  jump();
+  ready.then(() => {
+    jump();
+    unlockSpy();
+  });
 }
 
 function setViewport(viewport) {
@@ -315,10 +340,7 @@ let spyFrame = 0;
 window.addEventListener(
   "scroll",
   () => {
-    if (scrollingTo) {
-      unlockSpy();
-      return;
-    }
+    if (scrollingTo) return;
     if (spyFrame) return;
     spyFrame = requestAnimationFrame(() => {
       spyFrame = 0;
@@ -328,7 +350,7 @@ window.addEventListener(
   { passive: true }
 );
 window.addEventListener("scrollend", () => {
-  scrollingTo = "";
+  if (scrollingTo) return;
   setCurrent(sectionAtSpy());
 });
 
@@ -337,13 +359,18 @@ window.addEventListener("resize", () => {
   revealCurrentChip();
 });
 
+const initialHash = location.hash.replace(/^#/, "");
 readHash();
-renderNav();
+if (location.hash) {
+  history.replaceState(null, "", location.pathname + location.search);
+}
 renderGallery();
+renderNav();
 syncViewport();
 observeSites();
-if (siteById(location.hash.replace(/^#/, ""))) {
-  goTo(state.id, true);
+if (siteById(initialHash) && initialHash !== SITES[0].id) {
+  goTo(initialHash, true);
+  syncHash();
 }
 if (document.fonts?.ready) document.fonts.ready.then(revealCurrentChip);
 
