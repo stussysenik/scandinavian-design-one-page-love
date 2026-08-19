@@ -34,9 +34,9 @@
 
       <main class="stage">
         <div class="toolbar">
-          <div class="toolbar-copy">
-            <h2 id="site-name"></h2>
-          </div>
+          <p class="hint">
+            Arrow keys move between pages. D and M switch desktop and mobile.
+          </p>
           <div class="toolbar-controls">
             <div class="seg" role="group" aria-label="Viewport">
               <button type="button" id="btn-desktop" aria-pressed="true">Desktop</button>
@@ -45,24 +45,7 @@
           </div>
         </div>
 
-        <div class="compare" id="compare">
-          <figure>
-            <figcaption>Before</figcaption>
-            <div class="frame">
-              <img id="img-before" alt="" />
-            </div>
-          </figure>
-          <figure>
-            <figcaption>After</figcaption>
-            <div class="frame">
-              <img id="img-after" alt="" />
-            </div>
-          </figure>
-        </div>
-
-        <p class="hint">
-          Arrow keys move between pages. D and M switch desktop and mobile.
-        </p>
+        <div id="gallery"></div>
       </main>
     </div>
 

@@ -72,22 +72,32 @@ const SITES = [
 ];
 
 const list = document.getElementById("site-list");
-const nameEl = document.getElementById("site-name");
-const beforeEl = document.getElementById("img-before");
-const afterEl = document.getElementById("img-after");
-const compareEl = document.getElementById("compare");
+const gallery = document.getElementById("gallery");
+const nav = document.querySelector(".sites");
 const btnDesktop = document.getElementById("btn-desktop");
 const btnMobile = document.getElementById("btn-mobile");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const state = {
-  index: 0,
+  id: SITES[0].id,
   viewport: window.matchMedia("(max-width: 700px)").matches ? "mobile" : "desktop",
 };
 
+let observer;
+let scrollingTo = "";
+let settleTimer = 0;
+
+function siteById(id) {
+  return SITES.find((site) => site.id === id);
+}
+
+function siteIndex(id) {
+  return SITES.findIndex((site) => site.id === id);
+}
+
 function readHash() {
   const id = location.hash.replace(/^#/, "");
-  const index = SITES.findIndex((site) => site.id === id);
-  if (index >= 0) state.index = index;
+  if (siteById(id)) state.id = id;
 }
 
 function shot(site, which) {
@@ -96,13 +106,17 @@ function shot(site, which) {
 
 function renderNav() {
   list.replaceChildren(
-    ...SITES.map((site, index) => {
+    ...SITES.map((site) => {
       const li = document.createElement("li");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = site.name;
-      button.addEventListener("click", () => select(index));
-      li.append(button);
+      const link = document.createElement("a");
+      link.href = `#${site.id}`;
+      link.textContent = site.name;
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        goTo(site.id);
+      });
+      li.append(link);
       return li;
     })
   );
@@ -110,16 +124,19 @@ function renderNav() {
 }
 
 function syncNav() {
-  const buttons = [...list.querySelectorAll("button")];
-  buttons.forEach((button, index) => {
-    if (index === state.index) button.setAttribute("aria-current", "page");
-    else button.removeAttribute("aria-current");
+  const links = [...list.querySelectorAll("a")];
+  links.forEach((link) => {
+    const id = link.hash.replace(/^#/, "");
+    if (id === state.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   });
   revealCurrentChip();
+  const nextHash = `#${state.id}`;
+  if (location.hash !== nextHash) history.replaceState(null, "", nextHash);
 }
 
 function revealCurrentChip() {
-  const current = list.querySelectorAll("button")[state.index];
+  const current = list.querySelector(`a[href="#${state.id}"]`);
   if (!(current instanceof HTMLElement)) return;
 
   const item = current.closest("li") ?? current;
@@ -132,8 +149,6 @@ function revealCurrentChip() {
   }
 }
 
-// A site can be listed before its shots exist, while its theme is still being
-// written. Say so in the frame rather than showing a broken image.
 function setShot(img, site, which) {
   const frame = img.closest(".frame");
   frame.classList.remove("pending");
@@ -146,28 +161,131 @@ function setShot(img, site, which) {
   img.src = shot(site, which);
 }
 
-function renderStage() {
-  const site = SITES[state.index];
-  nameEl.textContent = site.name;
-  setShot(beforeEl, site, "before");
-  setShot(afterEl, site, "after");
-  compareEl.classList.toggle("mobile", state.viewport === "mobile");
+function figureFor(site, which, eager) {
+  const figure = document.createElement("figure");
+  const caption = document.createElement("figcaption");
+  caption.textContent = which === "before" ? "Before" : "After";
+  const frame = document.createElement("div");
+  frame.className = "frame";
+  const img = document.createElement("img");
+  img.decoding = "async";
+  img.loading = eager ? "eager" : "lazy";
+  frame.append(img);
+  figure.append(caption, frame);
+  setShot(img, site, which);
+  return figure;
+}
+
+function renderGallery() {
+  const hashId = location.hash.replace(/^#/, "");
+  gallery.replaceChildren(
+    ...SITES.map((site) => {
+      const section = document.createElement("section");
+      section.id = site.id;
+      section.className = "site";
+      const heading = document.createElement("h2");
+      heading.textContent = site.name;
+      const compare = document.createElement("div");
+      compare.className = "compare";
+      const eager = site.id === hashId || site.id === SITES[0].id;
+      compare.append(figureFor(site, "before", eager), figureFor(site, "after", eager));
+      section.append(heading, compare);
+      return section;
+    })
+  );
+}
+
+function syncViewport() {
+  document.body.dataset.viewport = state.viewport;
   btnDesktop.setAttribute("aria-pressed", String(state.viewport === "desktop"));
   btnMobile.setAttribute("aria-pressed", String(state.viewport === "mobile"));
 
-  const nextHash = `#${site.id}`;
-  if (location.hash !== nextHash) history.replaceState(null, "", nextHash);
+  for (const site of SITES) {
+    const section = document.getElementById(site.id);
+    if (!section) continue;
+    const imgs = section.querySelectorAll("img");
+    if (imgs[0]) setShot(imgs[0], site, "before");
+    if (imgs[1]) setShot(imgs[1], site, "after");
+  }
 }
 
-function select(index) {
-  state.index = (index + SITES.length) % SITES.length;
+function setCurrent(id) {
+  if (!siteById(id)) return;
+  if (state.id === id) {
+    revealCurrentChip();
+    return;
+  }
+  state.id = id;
   syncNav();
-  renderStage();
+}
+
+function spyY() {
+  // On narrow screens the chip bar overlays the gallery, so the spy line sits
+  // just below it. On desktop the sidebar is beside the content and must not
+  // push the line down to the bottom of the list.
+  if (window.matchMedia("(max-width: 960px)").matches) {
+    return Math.max(nav.getBoundingClientRect().bottom, 0) + 24;
+  }
+  return 48;
+}
+
+function sectionAtSpy() {
+  const y = spyY();
+  let current = SITES[0].id;
+  for (const site of SITES) {
+    const section = document.getElementById(site.id);
+    if (!section) continue;
+    if (section.getBoundingClientRect().top <= y) current = site.id;
+  }
+  const scrolled = window.scrollY + window.innerHeight;
+  const max = document.documentElement.scrollHeight;
+  if (scrolled >= max - 2) current = SITES[SITES.length - 1].id;
+  return current;
+}
+
+function observeSites() {
+  observer?.disconnect();
+  const sections = [...gallery.querySelectorAll("section.site")];
+  if (!sections.length) return;
+
+  const top = window.matchMedia("(max-width: 960px)").matches
+    ? Math.max(0, Math.round(nav.getBoundingClientRect().height))
+    : 48;
+  observer = new IntersectionObserver(
+    () => {
+      if (scrollingTo) return;
+      setCurrent(sectionAtSpy());
+    },
+    {
+      root: null,
+      rootMargin: `-${top}px 0px -45% 0px`,
+      threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+    }
+  );
+  sections.forEach((section) => observer.observe(section));
+}
+
+function unlockSpy() {
+  window.clearTimeout(settleTimer);
+  settleTimer = window.setTimeout(() => {
+    scrollingTo = "";
+    setCurrent(sectionAtSpy());
+  }, 140);
+}
+
+function goTo(id, instant = false) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  scrollingTo = id;
+  setCurrent(id);
+  const behavior = instant || reduceMotion.matches ? "auto" : "smooth";
+  section.scrollIntoView({ behavior, block: "start" });
+  unlockSpy();
 }
 
 function setViewport(viewport) {
   state.viewport = viewport;
-  renderStage();
+  syncViewport();
 }
 
 btnDesktop.addEventListener("click", () => setViewport("desktop"));
@@ -175,12 +293,17 @@ btnMobile.addEventListener("click", () => setViewport("mobile"));
 
 document.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement) return;
+  const index = siteIndex(state.id);
   if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-    event.preventDefault();
-    select(state.index + 1);
+    if (index < SITES.length - 1) {
+      event.preventDefault();
+      goTo(SITES[index + 1].id);
+    }
   } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-    event.preventDefault();
-    select(state.index - 1);
+    if (index > 0) {
+      event.preventDefault();
+      goTo(SITES[index - 1].id);
+    }
   } else if (event.key === "d" || event.key === "D") {
     setViewport("desktop");
   } else if (event.key === "m" || event.key === "M") {
@@ -188,9 +311,40 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+let spyFrame = 0;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (scrollingTo) {
+      unlockSpy();
+      return;
+    }
+    if (spyFrame) return;
+    spyFrame = requestAnimationFrame(() => {
+      spyFrame = 0;
+      setCurrent(sectionAtSpy());
+    });
+  },
+  { passive: true }
+);
+window.addEventListener("scrollend", () => {
+  scrollingTo = "";
+  setCurrent(sectionAtSpy());
+});
+
+window.addEventListener("resize", () => {
+  observeSites();
+  revealCurrentChip();
+});
+
 readHash();
 renderNav();
-renderStage();
+renderGallery();
+syncViewport();
+observeSites();
+if (siteById(location.hash.replace(/^#/, ""))) {
+  goTo(state.id, true);
+}
 if (document.fonts?.ready) document.fonts.ready.then(revealCurrentChip);
 
 const INSTALL_COMMAND = "npx skills add ericzakariasson/scandinavian-design";
