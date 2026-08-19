@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Yahoo Finance — AAPL quote page — Scandinavian override
+   Yahoo Finance — SPCX (SpaceX) quote page — Scandinavian override
 
    Structural problem: this is the densest surface in the set, and almost
    none of its density is the problem. The problem is that ~37 bordered
@@ -231,7 +231,7 @@
   --categorical6: rgb(0 0 0 / 42%) !important;
 
   /* Informational chrome dressed as a status. `accent` is the blue-tinted
-     banner behind "What's happening with AAPL?" and its suggestion chips;
+     banner behind "What's happening with SPCX?" and its suggestion chips;
      `default` and `overlay` are plain containers. alert / critical /
      notice / success are left alone one block above — those mean something. */
   --color-ui-banner-accent: #000 !important;
@@ -801,11 +801,11 @@ div.card header {
   color: var(--sd-ink) !important;
 }
 
-/* The one primary action the page shipped with — "Trade Apple on Coinbase" —
-   stays primary and stays a filled pill. It is ink rather than an accent
-   because Finance's accent is the gain green, and a green button beside a
-   green percentage would read as a status. No other control was promoted:
-   the page had one filled CTA before and has one now. */
+/* The one primary action the page shipped with stays primary and stays a
+   filled pill. It is ink rather than an accent because Finance's accent is
+   the gain green, and a green button beside a green percentage would read
+   as a status. No other control was promoted: the page had one filled CTA
+   before and has one now. */
 a.btn.quaternary-blue,
 a.btn.primary,
 button.primary-btn,

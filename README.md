@@ -2,7 +2,9 @@
 
 A Cursor agent skill for applying a restrained Scandinavian visual system to a codebase: black-and-white foundation, sans-serif type, generous spacing, and purposeful product imagery.
 
-![Hacker News, before and after](demos/hn/before-after.png)
+![Scandinavian design showcase](showcase.gif)
+
+Ten sites, before rewritten into after.
 
 ## Install
 
@@ -26,6 +28,8 @@ Then invoke `/scandinavian-design` on the surface you want redesigned.
 ```bash
 npm install && npm run eval   # re-capture everything
 npm run site                  # viewer on :4173
+npm run showcase              # Remotion studio — before/after scan rewrite
+npm run showcase:render       # write showcase.mp4 for the landing page
 ```
 
 `feedback.md` records what each demo taught the skill, including the claims that were checked and rejected.

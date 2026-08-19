@@ -1,3 +1,9 @@
+# Remotion authoring files. The rendered showcase.mp4 is the only piece the
+# landing page plays; studio, React, and the composition stay off the upload.
+showcase/
+remotion.config.ts
+tsconfig.json
+
 # The deployment is only the viewer and the fold captures it renders.
 #
 # Note this is not the same list as .gitignore. Vercel uploads the working

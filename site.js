@@ -44,7 +44,7 @@ const SITES = [
   {
     id: "yahoo-finance",
     name: "Yahoo Finance",
-    url: "https://finance.yahoo.com/quote/AAPL/",
+    url: "https://finance.yahoo.com/quote/SPCX/",
     role: "Stress · dense data",
     note: "Neutral chrome. Up and down keep their colour.",
   },
@@ -168,6 +168,24 @@ document.addEventListener("keydown", (event) => {
 readHash();
 renderNav();
 renderStage();
+
+const showcaseVideo = document.getElementById("showcase-video");
+if (showcaseVideo instanceof HTMLVideoElement) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const syncMotion = () => {
+    if (reduceMotion.matches) {
+      showcaseVideo.pause();
+      return;
+    }
+    showcaseVideo.play().catch(() => {});
+  };
+  syncMotion();
+  reduceMotion.addEventListener("change", syncMotion);
+  showcaseVideo.addEventListener("click", () => {
+    if (showcaseVideo.paused) showcaseVideo.play();
+    else showcaseVideo.pause();
+  });
+}
 
 const INSTALL_COMMAND = "npx skills add ericzakariasson/scandinavian-design";
 const installCmd = document.getElementById("install-cmd");

@@ -5,9 +5,20 @@
     "recon": "node skills/scandinavian-design/scripts/run-eval.js recon",
     "snap": "node skills/scandinavian-design/scripts/run-eval.js snap",
     "eval": "node skills/scandinavian-design/scripts/run-eval.js all",
-    "site": "npx --yes serve . -l 4173"
+    "site": "npx --yes serve . -l 4173",
+    "showcase": "remotion studio showcase/index.ts --public-dir=demos",
+    "showcase:render": "remotion render showcase/index.ts Showcase showcase.mp4 --public-dir=demos --codec=h264 --crf=20 --muted"
   },
   "dependencies": {
     "playwright-core": "^1.62.1"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.443",
+    "@remotion/motion-blur": "^4.0.513",
+    "@types/react": "^18.3.28",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "^4.0.443",
+    "typescript": "^5.9.3"
   }
 }
