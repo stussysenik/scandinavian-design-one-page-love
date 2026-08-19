@@ -8,34 +8,59 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { SCAN_FRAMES, type SiteId } from "./constants";
+import { PUSH_FRAMES, SCAN_FRAMES, SITE_FRAMES, type SiteId } from "./constants";
 
-export const ScanRewrite: React.FC<{ siteId: SiteId }> = ({ siteId }) => {
+const moveEasing = Easing.inOut(Easing.poly(4));
+
+export const ScanRewrite: React.FC<{
+  siteId: SiteId;
+  enter?: boolean;
+  exit?: boolean;
+}> = ({ siteId, enter = false, exit = false }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
 
-  const scanX = interpolate(frame, [0, SCAN_FRAMES], [0, width], {
+  const enterFrames = enter ? PUSH_FRAMES : 0;
+  const exitStart = enterFrames + SITE_FRAMES;
+
+  const scanX = interpolate(frame - enterFrames, [0, SCAN_FRAMES], [0, width], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.poly(4)),
+    easing: moveEasing,
   });
   const scanEdge = Math.round(scanX);
 
-  const scanOpacity = interpolate(
-    frame,
-    [SCAN_FRAMES - 4, SCAN_FRAMES],
-    [1, 0],
-    {
+  let translateY = 0;
+  if (enter && frame < enterFrames) {
+    translateY = interpolate(frame, [0, enterFrames], [height, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-    },
-  );
+      easing: moveEasing,
+    });
+  } else if (exit && frame >= exitStart) {
+    translateY = interpolate(
+      frame,
+      [exitStart, exitStart + PUSH_FRAMES],
+      [0, -height],
+      {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: moveEasing,
+      },
+    );
+  }
 
   const beforeSrc = staticFile(`${siteId}/desktop-before.png`);
   const afterSrc = staticFile(`${siteId}/desktop-after.png`);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#ffffff", overflow: "hidden" }}>
+    <AbsoluteFill
+      style={{
+        backgroundColor: "#ffffff",
+        overflow: "hidden",
+        transform: `translateY(${translateY}px)`,
+      }}
+    >
       <Img
         src={beforeSrc}
         style={{
@@ -69,20 +94,6 @@ export const ScanRewrite: React.FC<{ siteId: SiteId }> = ({ siteId }) => {
           }}
         />
       </div>
-
-      <div
-        style={{
-          position: "absolute",
-          left: scanEdge,
-          top: 0,
-          width: 2,
-          height: "100%",
-          backgroundColor: "#ffffff",
-          mixBlendMode: "difference",
-          opacity: scanOpacity,
-          pointerEvents: "none",
-        }}
-      />
     </AbsoluteFill>
   );
 };

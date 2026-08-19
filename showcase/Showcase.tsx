@@ -1,21 +1,27 @@
 import React from "react";
-import { Sequence } from "remotion";
+import { AbsoluteFill, Sequence } from "remotion";
 import { ScanRewrite } from "./ScanRewrite";
-import { SITE_FRAMES, SITES } from "./constants";
+import { SITES, siteDuration, siteFrom } from "./constants";
 
 export const Showcase: React.FC = () => {
   return (
-    <>
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#ffffff" }}>
       {SITES.map((siteId, index) => (
         <Sequence
           key={siteId}
-          from={index * SITE_FRAMES}
-          durationInFrames={SITE_FRAMES}
+          from={siteFrom(index)}
+          durationInFrames={siteDuration(index)}
           name={siteId}
         >
-          <ScanRewrite siteId={siteId} />
+          <AbsoluteFill style={{ zIndex: SITES.length - index }}>
+            <ScanRewrite
+              siteId={siteId}
+              enter={index > 0}
+              exit={index < SITES.length - 1}
+            />
+          </AbsoluteFill>
         </Sequence>
       ))}
-    </>
+    </AbsoluteFill>
   );
 };
