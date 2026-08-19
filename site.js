@@ -81,7 +81,7 @@ const btnMobile = document.getElementById("btn-mobile");
 
 const state = {
   index: 0,
-  viewport: "desktop",
+  viewport: window.matchMedia("(max-width: 700px)").matches ? "mobile" : "desktop",
 };
 
 function readHash() {
@@ -101,12 +101,35 @@ function renderNav() {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = site.name;
-      if (index === state.index) button.setAttribute("aria-current", "page");
       button.addEventListener("click", () => select(index));
       li.append(button);
       return li;
     })
   );
+  syncNav();
+}
+
+function syncNav() {
+  const buttons = [...list.querySelectorAll("button")];
+  buttons.forEach((button, index) => {
+    if (index === state.index) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  revealCurrentChip();
+}
+
+function revealCurrentChip() {
+  const current = list.querySelectorAll("button")[state.index];
+  if (!(current instanceof HTMLElement)) return;
+
+  const item = current.closest("li") ?? current;
+  const itemRect = item.getBoundingClientRect();
+  const scrollerRect = list.getBoundingClientRect();
+  if (itemRect.left < scrollerRect.left) {
+    list.scrollLeft -= scrollerRect.left - itemRect.left;
+  } else if (itemRect.right > scrollerRect.right) {
+    list.scrollLeft += itemRect.right - scrollerRect.right;
+  }
 }
 
 // A site can be listed before its shots exist, while its theme is still being
@@ -138,7 +161,7 @@ function renderStage() {
 
 function select(index) {
   state.index = (index + SITES.length) % SITES.length;
-  renderNav();
+  syncNav();
   renderStage();
 }
 
@@ -168,6 +191,7 @@ document.addEventListener("keydown", (event) => {
 readHash();
 renderNav();
 renderStage();
+if (document.fonts?.ready) document.fonts.ready.then(revealCurrentChip);
 
 const INSTALL_COMMAND = "npx skills add ericzakariasson/scandinavian-design";
 const installCmd = document.getElementById("install-cmd");
