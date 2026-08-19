@@ -81,7 +81,7 @@ const btnMobile = document.getElementById("btn-mobile");
 
 const state = {
   index: 0,
-  viewport: "desktop",
+  viewport: window.matchMedia("(max-width: 700px)").matches ? "mobile" : "desktop",
 };
 
 function readHash() {

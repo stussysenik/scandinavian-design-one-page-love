@@ -24,6 +24,7 @@ body {
   font-size: 16px;
   font-weight: 400;
   line-height: 1.55;
+  overflow-x: hidden;
 }
 
 h1,
@@ -60,6 +61,7 @@ button {
   justify-content: space-between;
   gap: 16px 48px;
   padding: 40px 48px 32px;
+  min-width: 0;
 }
 
 /* The masthead is a label, not a headline — it names the page and then gets out
@@ -78,6 +80,7 @@ h1 {
   align-items: flex-start;
   gap: 4px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .byline-group {
@@ -115,10 +118,12 @@ h1 {
   display: grid;
   grid-template-columns: 220px 1fr;
   min-height: calc(100vh - 158px);
+  min-width: 0;
 }
 
 .sites {
   padding: 24px 24px 48px 48px;
+  min-width: 0;
 }
 
 .nav-label {
@@ -166,7 +171,8 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   margin-bottom: 24px;
 }
 
@@ -221,10 +227,13 @@ h2 {
   display: grid;
   grid-template-columns: 1fr;
   gap: 40px;
+  min-width: 0;
 }
 
 figure {
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 figcaption {
@@ -239,6 +248,7 @@ figcaption {
 .frame {
   background: var(--fill);
   overflow: hidden;
+  max-width: 100%;
 }
 
 .frame.pending {
@@ -261,6 +271,7 @@ figcaption {
 .compare img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   vertical-align: top;
   border: 1px solid var(--line);
@@ -307,7 +318,7 @@ figcaption {
   .masthead,
   .sites,
   .stage {
-    padding-left: 0;
+    padding-left: 24px;
     padding-right: 24px;
   }
 
@@ -315,6 +326,9 @@ figcaption {
   .masthead {
     flex-direction: column;
     align-items: flex-start;
+    gap: 20px;
+    padding-top: 24px;
+    padding-bottom: 16px;
   }
 
   .shell {
@@ -322,13 +336,25 @@ figcaption {
   }
 
   .sites {
-    padding-bottom: 16px;
+    padding-top: 8px;
+    padding-bottom: 12px;
   }
 
+  /* The chip row must scroll inside the nav. Without min-width: 0 the nowrap
+     buttons inflate the grid track and the document grows sideways. */
   .sites ol {
     display: flex;
     gap: 4px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sites li {
+    flex: 0 0 auto;
   }
 
   .sites li + li {
@@ -337,11 +363,22 @@ figcaption {
 
   .sites button {
     width: auto;
+    min-height: 40px;
+    padding: 8px 12px;
     white-space: nowrap;
   }
 
   .toolbar {
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+  }
+
+  .seg button {
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  .hint {
+    display: none;
   }
 }
