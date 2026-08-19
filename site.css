@@ -111,21 +111,6 @@ h1 {
   color: var(--ink-2);
 }
 
-.showcase {
-  margin: 0;
-}
-
-.showcase-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  vertical-align: top;
-  background: var(--fill);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  cursor: pointer;
-}
-
 .shell {
   display: grid;
   grid-template-columns: 220px 1fr;

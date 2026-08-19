@@ -1,6 +1,7 @@
-# Remotion authoring files. The rendered showcase.mp4 is the only piece the
-# landing page plays; studio, React, and the composition stay off the upload.
+# Remotion authoring files. The landing page no longer plays the reel, so keep
+# showcase.mp4 off the upload too. README still uses showcase.gif.
 showcase/
+showcase.mp4
 remotion.config.ts
 tsconfig.json
 
