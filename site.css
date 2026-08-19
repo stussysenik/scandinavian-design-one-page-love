@@ -24,7 +24,6 @@ body {
   font-size: 16px;
   font-weight: 400;
   line-height: 1.55;
-  overflow-x: hidden;
 }
 
 h1,
@@ -117,13 +116,20 @@ h1 {
 .shell {
   display: grid;
   grid-template-columns: 220px 1fr;
-  min-height: calc(100vh - 158px);
+  align-items: start;
   min-width: 0;
 }
 
 .sites {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  align-self: start;
+  max-height: 100vh;
+  overflow: auto;
   padding: 24px 24px 48px 48px;
   min-width: 0;
+  background: var(--canvas);
 }
 
 .nav-label {
@@ -143,20 +149,21 @@ h1 {
   margin-top: 8px;
 }
 
-.sites button {
+.sites a {
   display: block;
   width: 100%;
   text-align: left;
   padding: 0;
   color: var(--ink-2);
   font-weight: 500;
+  text-decoration: none;
 }
 
-.sites button:hover {
+.sites a:hover {
   color: var(--ink);
 }
 
-.sites button[aria-current="page"] {
+.sites a[aria-current="page"] {
   color: var(--ink);
 }
 
@@ -170,14 +177,29 @@ h1 {
 .toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  margin-bottom: 24px;
+  margin-top: 28px;
+}
+
+.hint {
+  margin: 0 0 24px;
+  font-size: 13px;
+  color: var(--ink-3);
 }
 
 h2 {
   font-size: 22px;
+}
+
+.site {
+  scroll-margin-top: 24px;
+}
+
+.site + .site {
+  margin-top: 96px;
+}
+
+.site h2 {
+  margin-bottom: 24px;
 }
 
 .toolbar-controls {
@@ -277,13 +299,13 @@ figcaption {
   border: 1px solid var(--line);
 }
 
-.compare.mobile .frame {
+[data-viewport="mobile"] .compare .frame {
   background: var(--canvas);
   display: flex;
   justify-content: center;
 }
 
-.compare.mobile img {
+[data-viewport="mobile"] .compare img {
   width: min(390px, 100%);
   height: auto;
 }
@@ -293,7 +315,7 @@ figcaption {
    and pairs comfortably here, while a desktop capture is 1440px and would be
    scaled past legibility at the same breakpoint. */
 @media (min-width: 1000px) {
-  .compare.mobile {
+  [data-viewport="mobile"] .compare {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
     align-items: start;
@@ -308,15 +330,8 @@ figcaption {
   }
 }
 
-.hint {
-  margin: 20px 0 0;
-  font-size: 13px;
-  color: var(--ink-3);
-}
-
 @media (max-width: 960px) {
   .masthead,
-  .sites,
   .stage {
     padding-left: 24px;
     padding-right: 24px;
@@ -335,22 +350,33 @@ figcaption {
     grid-template-columns: 1fr;
   }
 
+  /* Full-bleed chip bar: the scroller reaches the viewport edges, chips move
+     inside it. First and last chips still inset via the list's own padding. */
   .sites {
-    padding-top: 8px;
-    padding-bottom: 12px;
+    padding: 8px 0 12px;
+    max-height: none;
+    overflow: visible;
   }
 
-  /* The chip row must scroll inside the nav. Without min-width: 0 the nowrap
-     buttons inflate the grid track and the document grows sideways. */
+  .nav-label {
+    padding: 0 24px;
+  }
+
   .sites ol {
     display: flex;
     gap: 4px;
     width: 100%;
     min-width: 0;
     max-width: 100%;
+    padding: 0 24px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .sites ol::-webkit-scrollbar {
+    display: none;
   }
 
   .sites li {
@@ -361,15 +387,25 @@ figcaption {
     margin-top: 0;
   }
 
-  .sites button {
+  .sites a {
     width: auto;
     min-height: 40px;
     padding: 8px 12px;
     white-space: nowrap;
   }
 
+  .site {
+    scroll-margin-top: 132px;
+  }
+
+  .site + .site {
+    margin-top: 72px;
+  }
+
   .toolbar {
-    align-items: center;
+    margin-top: 8px;
+    padding: 0 24px;
+    justify-content: flex-end;
   }
 
   .seg button {
