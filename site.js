@@ -115,8 +115,11 @@ function syncNav() {
     if (index === state.index) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   });
+  revealCurrentChip();
+}
 
-  const current = buttons[state.index];
+function revealCurrentChip() {
+  const current = list.querySelectorAll("button")[state.index];
   if (!(current instanceof HTMLElement)) return;
 
   const item = current.closest("li") ?? current;
@@ -188,6 +191,7 @@ document.addEventListener("keydown", (event) => {
 readHash();
 renderNav();
 renderStage();
+if (document.fonts?.ready) document.fonts.ready.then(revealCurrentChip);
 
 const INSTALL_COMMAND = "npx skills add ericzakariasson/scandinavian-design";
 const installCmd = document.getElementById("install-cmd");
