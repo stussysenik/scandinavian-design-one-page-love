@@ -13,7 +13,7 @@ export const SITES = [
 
 export type SiteId = (typeof SITES)[number];
 
-export const FPS = 30;
+export const FPS = 60;
 export const WIDTH = 1920;
 export const HEIGHT = 1200;
 

@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@remotion/cli": "^4.0.443",
+    "@remotion/motion-blur": "^4.0.513",
     "@types/react": "^18.3.28",
     "react": "18.3.1",
     "react-dom": "18.3.1",
