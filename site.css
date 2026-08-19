@@ -70,7 +70,7 @@ h1 {
   font-weight: 400;
 }
 
-/* Title and command stay a single left column. The byline sits opposite as
+/* Title and command stay a single left column. The bylines sit opposite as
    type, not as a toolbar. Space is the only separator. */
 .masthead-brand {
   display: flex;
@@ -80,8 +80,15 @@ h1 {
   min-width: 0;
 }
 
-.byline {
+.byline-group {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0;
   flex-shrink: 0;
+}
+
+.byline {
   font-size: 13px;
   font-weight: 500;
   color: var(--ink-2);
