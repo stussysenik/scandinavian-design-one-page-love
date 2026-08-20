@@ -74,8 +74,8 @@ const SITES = [
 const list = document.getElementById("site-list");
 const gallery = document.getElementById("gallery");
 const nav = document.querySelector(".sites");
-const masthead = document.getElementById("top");
-const compact = document.getElementById("masthead-compact");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox.querySelector("img");
 const btnDesktop = document.getElementById("btn-desktop");
 const btnMobile = document.getElementById("btn-mobile");
 const toTop = document.getElementById("to-top");
@@ -166,12 +166,17 @@ function revealCurrentChip() {
 
 function setShot(img, site, which) {
   const frame = img.closest(".frame");
+  const button = img.closest("button");
   frame.classList.remove("pending");
   img.hidden = false;
-  img.alt = `${site.name} ${state.viewport} ${which}`;
+  if (button) button.disabled = false;
+  const label = `${site.name} ${state.viewport} ${which}`;
+  img.alt = label;
+  if (button) button.setAttribute("aria-label", `Expand ${label}`);
   img.onerror = () => {
     img.hidden = true;
     frame.classList.add("pending");
+    if (button) button.disabled = true;
   };
   img.src = shot(site, which);
 }
@@ -180,12 +185,24 @@ function figureFor(site, which) {
   const figure = document.createElement("figure");
   const frame = document.createElement("div");
   frame.className = "frame";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "shot";
   const img = document.createElement("img");
   img.decoding = "async";
-  frame.append(img);
+  button.append(img);
+  frame.append(button);
   figure.append(frame);
+  button.addEventListener("click", () => openLightbox(img));
   setShot(img, site, which);
   return figure;
+}
+
+function openLightbox(img) {
+  if (!img.src || img.hidden) return;
+  lightboxImg.src = img.src;
+  lightboxImg.alt = img.alt;
+  if (!lightbox.open) lightbox.showModal();
 }
 
 function renderGallery() {
@@ -230,42 +247,19 @@ function setCurrent(id) {
   syncHash();
 }
 
-function headerOffset() {
-  if (!compact.classList.contains("is-visible")) return 0;
-  return Math.round(compact.getBoundingClientRect().height);
-}
-
 function syncChromeOffsets() {
-  const header = headerOffset();
   const navH = narrowNav.matches ? Math.round(nav.getBoundingClientRect().height) : 0;
-  document.documentElement.style.setProperty("--header-height", `${header}px`);
   document.documentElement.style.setProperty("--nav-height", `${navH}px`);
-}
-
-function setCompact(on) {
-  if (compact.classList.contains("is-visible") === on) {
-    syncChromeOffsets();
-    return;
-  }
-  compact.hidden = !on;
-  compact.classList.toggle("is-visible", on);
-  compact.setAttribute("aria-hidden", String(!on));
-  compact.toggleAttribute("inert", !on);
-  masthead.toggleAttribute("inert", on);
-  masthead.setAttribute("aria-hidden", String(on));
-  syncChromeOffsets();
-  observeSites();
 }
 
 function spyY() {
   // On narrow screens the chip bar overlays the gallery, so the spy line sits
-  // just below it. On desktop the compact bar overlays the gallery when the
-  // intro has scrolled away; the sidebar is beside the content and must not
+  // just below it. On desktop the sidebar is beside the content and must not
   // push the line down to the bottom of the list.
   if (narrowNav.matches) {
     return Math.max(nav.getBoundingClientRect().bottom, 0) + 24;
   }
-  return headerOffset() + 24;
+  return 24;
 }
 
 function sectionAtSpy() {
@@ -286,7 +280,7 @@ function observeSites() {
 
   const top = window.matchMedia("(max-width: 960px)").matches
     ? Math.max(0, Math.round(nav.getBoundingClientRect().bottom))
-    : headerOffset() + 24;
+    : 24;
   observer = new IntersectionObserver(
     () => {
       if (scrollingTo) return;
@@ -379,8 +373,10 @@ function setViewport(viewport) {
 btnDesktop.addEventListener("click", () => setViewport("desktop"));
 btnMobile.addEventListener("click", () => setViewport("mobile"));
 toTop.addEventListener("click", goToTop);
+lightbox.addEventListener("click", () => lightbox.close());
 
 document.addEventListener("keydown", (event) => {
+  if (lightbox.open) return;
   if (event.target instanceof HTMLInputElement) return;
   const index = siteIndex(state.id);
   if (event.key === "ArrowDown" || event.key === "ArrowRight") {
@@ -440,17 +436,6 @@ if (siteById(initialHash) && initialHash !== SITES[0].id) {
 }
 if (document.fonts?.ready) document.fonts.ready.then(revealCurrentChip);
 
-new IntersectionObserver(
-  ([entry]) => {
-    setCompact(!entry.isIntersecting);
-  },
-  { threshold: 0 }
-).observe(masthead);
-
-new ResizeObserver(() => {
-  syncChromeOffsets();
-}).observe(compact);
-
 new ResizeObserver(() => {
   syncChromeOffsets();
   if (narrowNav.matches) observeSites();
@@ -469,12 +454,12 @@ installButtons.forEach((button) => {
     }
 
     installButtons.forEach((cmd) => {
-      cmd.textContent = "Copied";
+      cmd.classList.add("is-copied");
     });
     window.clearTimeout(copiedTimer);
     copiedTimer = window.setTimeout(() => {
       installButtons.forEach((cmd) => {
-        cmd.textContent = INSTALL_COMMAND;
+        cmd.classList.remove("is-copied");
       });
     }, 1600);
   });

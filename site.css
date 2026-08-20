@@ -9,7 +9,6 @@
   --pressed: rgb(0 0 0 / 9%);
   --fill: rgb(0 0 0 / 4%);
   --radius: 8px;
-  --header-height: 0px;
   --nav-height: 0px;
 }
 
@@ -55,9 +54,7 @@ button {
 }
 
 /* No rules anywhere in the chrome. The masthead, the site list and the stage are
-   separated by space, which is enough on a page with three regions. The compact
-   bar is the exception: once it overlays the gallery it needs a hairline so the
-   captures do not run into the type. */
+   separated by space, which is enough on a page with three regions. */
 .masthead {
   display: flex;
   align-items: flex-start;
@@ -107,55 +104,47 @@ h1 {
 }
 
 .install-cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
+  max-width: 100%;
   font-size: 13px;
   color: var(--ink-3);
   text-align: left;
   overflow-wrap: anywhere;
 }
 
+.install-cmd span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.install-cmd svg {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.install-cmd .icon-copied {
+  display: none;
+}
+
+.install-cmd.is-copied .icon-copy {
+  display: none;
+}
+
+.install-cmd.is-copied .icon-copied {
+  display: block;
+}
+
 .install-cmd:hover {
   color: var(--ink-2);
-}
-
-/* The large intro stays in flow and scrolls away. This bar is a quieter copy
-   that pins to the top once that intro has left — same title, command, and
-   bylines, less padding and type. */
-.masthead-compact {
-  display: none;
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: 5;
-  align-items: center;
-  gap: 12px 32px;
-  padding: 10px 48px;
-  box-shadow: 0 1px 0 var(--line);
-}
-
-.masthead-compact.is-visible {
-  display: flex;
-}
-
-.masthead-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.masthead-compact .masthead-brand {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 16px;
-}
-
-.masthead-compact .install-cmd,
-.masthead-compact .byline {
-  font-size: 12px;
 }
 
 .shell {
@@ -169,10 +158,10 @@ h1 {
   display: flex;
   flex-direction: column;
   position: sticky;
-  top: var(--header-height);
+  top: 0;
   z-index: 4;
   align-self: start;
-  max-height: calc(100vh - var(--header-height));
+  max-height: 100vh;
   overflow: hidden;
   padding: 24px 24px 48px 48px;
   min-width: 0;
@@ -181,10 +170,6 @@ h1 {
 
 .nav-head {
   flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
   margin-bottom: 16px;
 }
 
@@ -244,7 +229,7 @@ h2 {
 }
 
 .site {
-  scroll-margin-top: calc(var(--header-height) + 24px);
+  scroll-margin-top: 24px;
 }
 
 .site + .site {
@@ -277,23 +262,22 @@ h2 {
 .seg {
   display: flex;
   flex: 0 0 auto;
-  margin-inline: -2px;
+  margin: 16px -4px 0;
   padding: 2px;
 }
 
 .seg button {
-  flex: 1;
-  min-height: 28px;
-  padding: 4px 14px;
-  font-size: 13px;
+  padding: 2px 6px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: -0.02em;
-  color: var(--ink);
-  border-radius: 7px;
+  color: var(--ink-2);
+  border-radius: 5px;
 }
 
 .seg button[aria-pressed="true"] {
   background: var(--pressed);
+  color: var(--ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -342,6 +326,18 @@ figure {
   color: var(--ink-3);
 }
 
+.shot {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+.shot:disabled {
+  cursor: default;
+}
+
 /* A hairline on the capture itself rather than on the frame around it. Most of
    these pages are white to the edge, so without it the screenshot dissolves into
    the page and you cannot see where the site stops. On the frame it would box
@@ -361,25 +357,53 @@ figure {
   justify-content: center;
 }
 
-[data-viewport="mobile"] .compare img {
+[data-viewport="mobile"] .compare .shot {
   width: min(390px, 100%);
+}
+
+[data-viewport="mobile"] .compare img {
+  width: 100%;
   height: auto;
 }
 
-/* Pair the shots once each one still has room to be read. The two viewports
-   reach that point at very different widths: a mobile capture is 390px wide
-   and pairs comfortably here, while a desktop capture is 1440px and would be
-   scaled past legibility at the same breakpoint. */
-@media (min-width: 1000px) {
-  [data-viewport="mobile"] .compare {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    align-items: start;
-  }
+/* Mobile captures are 390px, so they can sit next to each other at any page
+   width and still be read — they just scale with the column. Desktop captures
+   are 1440px and only pair once each shot would not be scaled past legibility. */
+[data-viewport="mobile"] .compare {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  background: var(--canvas);
+  overflow: auto;
+  cursor: zoom-out;
+}
+
+.lightbox::backdrop {
+  background: var(--canvas);
+}
+
+.lightbox img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--line);
 }
 
 @media (min-width: 1600px) {
-  .compare {
+  .compare,
+  [data-viewport="mobile"] .compare {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
     align-items: start;
@@ -402,42 +426,13 @@ figure {
     padding-bottom: 16px;
   }
 
-  .masthead-compact.is-visible {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    column-gap: 16px;
-    row-gap: 2px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
-
-  .masthead-compact .masthead-brand {
-    display: contents;
-  }
-
-  .masthead-compact .masthead-title {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .masthead-compact .install-cmd {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .masthead-compact .byline-group {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
   .shell {
     grid-template-columns: 1fr;
   }
 
-  /* Full-bleed chip bar: the scroller reaches the viewport edges, chips move
-     inside it. First and last chips still inset via the list's own padding.
-     Compact header height is reserved so the bar sits under it, not through it. */
+  /* Full-bleed chip bar: the scroller reaches the viewport edges. Chips have
+     12px of horizontal padding, so the list inset is 12px less than the 24px
+     page gutter and the first label lines up with the stage. */
   .sites {
     padding: 8px 0 12px;
     max-height: none;
@@ -445,12 +440,11 @@ figure {
   }
 
   .nav-head {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 4px;
-    padding: 0 24px;
+    display: none;
+  }
+
+  .seg {
+    margin: 8px 20px 0;
   }
 
   .sites ol {
@@ -460,7 +454,7 @@ figure {
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    padding: 0 24px;
+    padding: 0 12px;
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
@@ -488,7 +482,7 @@ figure {
   }
 
   .site {
-    scroll-margin-top: calc(var(--header-height) + var(--nav-height) + 12px);
+    scroll-margin-top: calc(var(--nav-height) + 12px);
   }
 
   .site + .site {
@@ -498,14 +492,11 @@ figure {
   .to-top {
     margin-top: 72px;
   }
-
-  .seg button {
-    min-height: 36px;
-  }
 }
 
-@media (max-width: 700px), (hover: none) and (pointer: coarse) {
-  .hint {
+@media (max-width: 960px), (hover: none) and (pointer: coarse) {
+  .hint,
+  .seg {
     display: none;
   }
 }
