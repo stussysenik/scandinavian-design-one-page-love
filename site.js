@@ -281,7 +281,9 @@ function sectionAtSpy() {
   for (const site of SITES) {
     const section = document.getElementById(site.id);
     if (!section) continue;
-    if (section.getBoundingClientRect().top <= y) current = site.id;
+    // scrollIntoView + scroll-margin can park a section a hair past the spy
+    // line; without slop the previous page steals aria-current after goTo.
+    if (section.getBoundingClientRect().top <= y + 2) current = site.id;
   }
   return current;
 }
