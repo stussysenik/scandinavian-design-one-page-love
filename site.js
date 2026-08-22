@@ -91,6 +91,13 @@ let observer;
 let scrollingTo = "";
 let settleTimer = 0;
 let goToToken = 0;
+let hashRestoreFrame = 0;
+
+function cancelHashRestore() {
+  if (!hashRestoreFrame) return;
+  cancelAnimationFrame(hashRestoreFrame);
+  hashRestoreFrame = 0;
+}
 
 function siteById(id) {
   return SITES.find((site) => site.id === id);
@@ -142,10 +149,16 @@ function syncNav() {
 function syncHash() {
   const nextHash = `#${state.id}`;
   if (location.hash === nextHash) return;
+  cancelHashRestore();
   const y = window.scrollY;
   history.replaceState(null, "", nextHash);
+  // goTo() scrolls on purpose. Restoring Y here — immediately or on the next
+  // frame — fights scrollIntoView and snaps the page back to the click origin.
+  if (scrollingTo) return;
   window.scrollTo(0, y);
-  requestAnimationFrame(() => {
+  hashRestoreFrame = requestAnimationFrame(() => {
+    hashRestoreFrame = 0;
+    if (scrollingTo) return;
     if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
   });
 }
@@ -268,7 +281,9 @@ function sectionAtSpy() {
   for (const site of SITES) {
     const section = document.getElementById(site.id);
     if (!section) continue;
-    if (section.getBoundingClientRect().top <= y) current = site.id;
+    // scrollIntoView + scroll-margin can park a section a hair past the spy
+    // line; without slop the previous page steals aria-current after goTo.
+    if (section.getBoundingClientRect().top <= y + 2) current = site.id;
   }
   return current;
 }
@@ -341,7 +356,7 @@ function goTo(id, instant = false) {
   window.clearTimeout(settleTimer);
   scrollingTo = id;
   setCurrent(id);
-  syncHash();
+  cancelHashRestore();
   const adjacent = from >= 0 && Math.abs(to - from) === 1;
   const behavior =
     instant || reduceMotion.matches || !adjacent ? "auto" : "smooth";
@@ -360,6 +375,7 @@ function goToTop(event) {
   const token = ++goToToken;
   window.clearTimeout(settleTimer);
   scrollingTo = "__top__";
+  cancelHashRestore();
   const behavior = reduceMotion.matches ? "auto" : "smooth";
   window.scrollTo({ top: 0, behavior });
   unlockSpy(token);
