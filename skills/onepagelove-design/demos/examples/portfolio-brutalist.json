@@ -1,0 +1,75 @@
+{
+  "title": "Kai Tanner — Designer & Developer",
+  "description": "Portfolio of Kai Tanner, a designer and developer specializing in bold digital experiences.",
+  "genre": "portfolio",
+  "style": "brutalist",
+  "layers": {
+    "structure": { "locked": true },
+    "layout": { "locked": true },
+    "typography": { "locked": true },
+    "color": { "locked": true },
+    "decoration": { "locked": true },
+    "polish": { "locked": true }
+  },
+  "sections": [
+    {
+      "type": "nav",
+      "name": "Navigation",
+      "elements": [
+        { "type": "logo", "label": "KAI///" },
+        { "type": "nav-links", "items": [
+          { "label": "WORK", "url": "#work" },
+          { "label": "ABOUT", "url": "#about" },
+          { "label": "CONTACT", "url": "#contact" }
+        ] }
+      ]
+    },
+    {
+      "type": "hero",
+      "name": "Hero",
+      "elements": [
+        { "type": "headline", "label": "I BUILD DIGITAL EXPERIENCES THAT HURT SO GOOD" },
+        { "type": "subhead", "label": "Designer. Developer. Based in Berlin. Available for hire." },
+        { "type": "cta", "label": "SEE MY WORK", "url": "#work", "primary": true }
+      ]
+    },
+    {
+      "type": "gallery",
+      "name": "Selected Work",
+      "elements": [
+        { "type": "headline", "label": "SELECTED WORK" },
+        { "type": "gallery-item", "image": "/img/project-1.jpg", "alt": "E-commerce redesign for a fashion brand", "caption": "RETAIL BRAND — E-COMMERCE REDESIGN" },
+        { "type": "gallery-item", "image": "/img/project-2.jpg", "alt": "Brand identity for a music festival", "caption": "SOUNDWAVE FEST — BRAND IDENTITY" },
+        { "type": "gallery-item", "image": "/img/project-3.jpg", "alt": "Web app for a fintech startup", "caption": "FLOW FINANCE — WEB APPLICATION" },
+        { "type": "gallery-item", "image": "/img/project-4.jpg", "alt": "Editorial design for a magazine", "caption": "OFFSET MAGAZINE — EDITORIAL DESIGN" }
+      ]
+    },
+    {
+      "type": "how-it-works",
+      "name": "Process",
+      "elements": [
+        { "type": "headline", "label": "HOW I WORK" },
+        { "type": "step", "title": "01. DISCOVER", "body": "Deep dive into your brand, audience, and goals." },
+        { "type": "step", "title": "02. DESIGN", "body": "Bold, functional design that stands out." },
+        { "type": "step", "title": "03. DEVELOP", "body": "Clean, performant code. Pixel-perfect implementation." },
+        { "type": "step", "title": "04. DELIVER", "body": "Launch-ready product. No hand-waving." }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact",
+      "elements": [
+        { "type": "headline", "label": "LET'S WORK TOGETHER" },
+        { "type": "email", "label": "hello@kaitanner.design" },
+        { "type": "contact-form" }
+      ]
+    },
+    {
+      "type": "footer",
+      "name": "Footer",
+      "elements": [
+        { "type": "copyright", "label": "© 2024 KAI TANNER. ALL RIGHTS RESERVED." }
+      ]
+    }
+  ]
+}

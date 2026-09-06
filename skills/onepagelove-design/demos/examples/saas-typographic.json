@@ -1,0 +1,100 @@
+{
+  "title": "DevTools — API Documentation",
+  "description": "Complete API documentation for the DevTools platform. REST and GraphQL references, guides, and examples.",
+  "genre": "informational",
+  "style": "typographic",
+  "layers": {
+    "structure": { "locked": true },
+    "layout": { "locked": true },
+    "typography": { "locked": true },
+    "color": { "locked": true },
+    "decoration": { "locked": true },
+    "polish": { "locked": true }
+  },
+  "sections": [
+    {
+      "type": "nav",
+      "name": "Navigation",
+      "elements": [
+        { "type": "logo", "label": "DevTools" },
+        { "type": "nav-links", "items": [
+          { "label": "Docs", "url": "#docs" },
+          { "label": "API", "url": "#api" },
+          { "label": "Guides", "url": "#guides" },
+          { "label": "Changelog", "url": "#changelog" }
+        ]},
+        { "type": "nav-cta", "label": "Get API Key", "url": "#" }
+      ]
+    },
+    {
+      "type": "hero",
+      "name": "Hero",
+      "elements": [
+        { "type": "headline", "label": "Build with DevTools" },
+        { "type": "subhead", "label": "Complete API reference, guides, and code examples. Everything you need to integrate DevTools into your application." },
+        { "type": "cta", "label": "Read the docs", "url": "#docs", "primary": true },
+        { "type": "secondary-cta", "label": "View on GitHub", "url": "#" }
+      ]
+    },
+    {
+      "type": "features",
+      "name": "Capabilities",
+      "elements": [
+        { "type": "headline", "label": "What you can build" },
+        { "type": "feature-card", "title": "REST API", "body": "Full CRUD operations with predictable URLs, standard HTTP methods, and JSON responses." },
+        { "type": "feature-card", "title": "GraphQL", "body": "Query exactly what you need. Single endpoint, strongly typed schema, real-time subscriptions." },
+        { "type": "feature-card", "title": "Webhooks", "body": "Get notified when events happen. Reliable delivery with automatic retries and signing." }
+      ]
+    },
+    {
+      "type": "how-it-works",
+      "name": "Quick Start",
+      "elements": [
+        { "type": "headline", "label": "Get started in 5 minutes" },
+        { "type": "step", "title": "1. Get your API key", "body": "Sign up and generate an API key from your dashboard." },
+        { "type": "step", "title": "2. Make your first request", "body": "curl -H 'Authorization: Bearer YOUR_KEY' https://api.devtools.dev/v1/status" },
+        { "type": "step", "title": "3. Build something great", "body": "Use our SDKs (Node, Python, Go, Ruby) or raw HTTP — your choice." }
+      ]
+    },
+    {
+      "type": "changelog",
+      "name": "Changelog",
+      "elements": [
+        { "type": "headline", "label": "What's new" },
+        { "type": "changelog-item", "date": "2024-01-15", "title": "GraphQL subscriptions now generally available", "tag": "feature" },
+        { "type": "changelog-item", "date": "2024-01-10", "title": "Rate limiting increased to 10,000 req/min", "tag": "improvement" },
+        { "type": "changelog-item", "date": "2024-01-05", "title": "Fixed webhook delivery retry logic", "tag": "fix" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "elements": [
+        { "type": "headline", "label": "Common questions" },
+        { "type": "faq-item", "question": "What are the rate limits?", "answer": "Free tier: 1,000 req/min. Pro: 10,000 req/min. Enterprise: custom." },
+        { "type": "faq-item", "question": "Do you offer SLAs?", "answer": "Enterprise plans include a 99.99% uptime SLA. Pro plans have 99.9%." },
+        { "type": "faq-item", "question": "Can I self-host?", "answer": "Yes, Enterprise plans include a self-hosted option with full data control." }
+      ]
+    },
+    {
+      "type": "cta",
+      "name": "Get Started",
+      "elements": [
+        { "type": "headline", "label": "Ready to build?" },
+        { "type": "subhead", "label": "Start free. No credit card required." },
+        { "type": "cta", "label": "Create account", "url": "#", "primary": true }
+      ]
+    },
+    {
+      "type": "footer",
+      "name": "Footer",
+      "elements": [
+        { "type": "logo", "label": "DevTools" },
+        { "type": "footer-link", "label": "Status", "url": "#" },
+        { "type": "footer-link", "label": "Privacy", "url": "#" },
+        { "type": "footer-link", "label": "Terms", "url": "#" },
+        { "type": "copyright", "label": "© 2024 DevTools, Inc." }
+      ]
+    }
+  ]
+}

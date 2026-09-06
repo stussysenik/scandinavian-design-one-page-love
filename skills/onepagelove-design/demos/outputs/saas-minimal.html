@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumin — Design Tool for Teams</title>
+  <meta name="description" content="A collaborative design tool for modern teams. Ship faster with real-time collaboration.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #ffffff;
+      --ink: #000000;
+      --ink-2: rgb(0 0 0 / 64%);
+      --ink-3: rgb(0 0 0 / 44%);
+      --line: rgb(0 0 0 / 10%);
+      --fill: rgb(0 0 0 / 4%);
+      --radius: 8px;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1200px; margin-inline: auto; padding-inline: 48px; }
+    @media (max-width: 960px) { .container { padding-inline: 24px; } }
+
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+    h1 { font-size: clamp(32px, 5vw, 56px); }
+    h2 { font-size: clamp(24px, 3.5vw, 40px); }
+    h3 { font-size: 20px; }
+
+    .section { padding-block: 96px; }
+    @media (max-width: 960px) { .section { padding-block: 64px; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding-inline: 20px;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: background-color 160ms ease, transform 100ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--ink); color: var(--canvas); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; }
+    .nav-logo { font-weight: 600; font-size: 18px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+
+    .hero { text-align: center; padding-block: 120px 96px; }
+    .hero p { margin-inline: auto; margin-block-start: 20px; font-size: 18px; color: var(--ink-2); }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; margin-block-start: 40px; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-block-start: 48px; }
+    .feature-card p { margin-block-start: 8px; color: var(--ink-2); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-block-start: 48px; }
+    .pricing-card { padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .pricing-card.featured { border-color: var(--ink); }
+    .pricing-card .price { font-size: 40px; font-weight: 600; margin-block: 16px; }
+
+    .cta-section { text-align: center; padding-block: 80px; background: var(--fill); border-radius: var(--radius); }
+    .cta-section .btn { margin-block-start: 32px; }
+
+    .footer { padding-block: 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+    .footer-links { display: flex; gap: 24px; margin-block: 16px; }
+    .footer-copyright { margin-block-start: 16px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">    <!-- NAVIGATION -->
+    <nav class="nav container">
+      <div class="nav-logo">Lumin</div>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#docs">Docs</a></li>
+      </ul>
+      <a href="#" class="btn btn-primary btn-sm">Try Free</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero container">
+      <h1>Design together, ship faster</h1>
+      <p>The collaborative design tool your team will actually use. Real-time editing, version history, and handoff — in one place.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn btn-primary">Start for free</a>
+        <a href="#" class="btn btn-secondary">Watch demo</a>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="section container">
+      <div class="social-proof">
+        
+        <div class="stat">
+          <div class="stat-value">10,000+</div>
+          <div class="stat-label">teams</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">99.9%</div>
+          <div class="stat-label">uptime</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">4.9/5</div>
+          <div class="stat-label">rating</div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section container">
+      <h2>Everything you need to design and ship</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3>Real-time collaboration</h3>
+          <p>Edit together in real time. See cursors, comments, and changes as they happen.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3>Version history</h3>
+          <p>Every change is saved. Branch, merge, and restore any point in time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📦</div>
+          <h3>Developer handoff</h3>
+          <p>Generate specs, assets, and code snippets automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section container">
+      <h2>Start designing in minutes</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Import your files</h3>
+          <p>Drag and drop your existing designs or start from a template.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Invite your team</h3>
+          <p>Add collaborators with a link. Set permissions per person.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Design and ship</h3>
+          <p>Collaborate in real time and hand off to developers when ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section container">
+      <h2>Loved by design teams</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <blockquote>"Lumin replaced three tools for us. The real-time collaboration is seamless."</blockquote>
+          <div class="attribution">— Sarah Chen, Head of Design, Stripe</div>
+        </div>
+        <div class="testimonial-card">
+          <blockquote>"The handoff feature alone saved us 10 hours a week. Game changer."</blockquote>
+          <div class="attribution">— Marcus Rivera, CTO, Loom</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section container">
+      <h2>Simple, transparent pricing</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Starter</h3>
+          <div class="price">$0</div>
+          <ul class="pricing-features">
+            <li>3 projects</li>
+            <li>1 team member</li>
+            <li>Community support</li>
+          </ul>
+          <a href="#" class="btn btn-secondary">Get started</a>
+        </div>
+        <div class="pricing-card featured">
+          <h3>Team</h3>
+          <div class="price">$12</div>
+          <ul class="pricing-features">
+            <li>Unlimited projects</li>
+            <li>Unlimited team members</li>
+            <li>Priority support</li>
+            <li>Version history</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Start free trial</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Enterprise</h3>
+          <div class="price">$49</div>
+          <ul class="pricing-features">
+            <li>Everything in Team</li>
+            <li>SSO</li>
+            <li>Dedicated support</li>
+            <li>Custom contracts</li>
+          </ul>
+          <a href="#" class="btn btn-secondary">Contact sales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How does the free plan work?</summary>
+          <p>The free plan includes 3 projects and 1 team member. No credit card required.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I import from Figma or Sketch?</summary>
+          <p>Yes, we support importing from Figma, Sketch, and Adobe XD.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is there a discount for annual billing?</summary>
+          <p>Yes, annual billing saves you 20% compared to monthly.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="cta-section container">
+        <h2>Ready to design better, together?</h2>
+        <p>Join 10,000+ teams already using Lumin.</p>
+        <a href="#" class="btn btn-primary">Start for free</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer container">
+      <div class="footer-logo">Lumin</div>
+      <nav class="footer-links">
+        <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+      </nav>
+      <p class="footer-copyright">© 2024 Lumin, Inc.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevTools — API Documentation</title>
+  <meta name="description" content="Complete API documentation for the DevTools platform. REST and GraphQL references, guides, and examples.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #ffffff;
+      --ink: #000000;
+      --ink-2: rgb(0 0 0 / 64%);
+      --ink-3: rgb(0 0 0 / 44%);
+      --line: rgb(0 0 0 / 10%);
+      --fill: rgb(0 0 0 / 4%);
+      --radius: 8px;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1200px; margin-inline: auto; padding-inline: 48px; }
+    @media (max-width: 960px) { .container { padding-inline: 24px; } }
+
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+    h1 { font-size: clamp(32px, 5vw, 56px); }
+    h2 { font-size: clamp(24px, 3.5vw, 40px); }
+    h3 { font-size: 20px; }
+
+    .section { padding-block: 96px; }
+    @media (max-width: 960px) { .section { padding-block: 64px; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding-inline: 20px;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: background-color 160ms ease, transform 100ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--ink); color: var(--canvas); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; }
+    .nav-logo { font-weight: 600; font-size: 18px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+
+    .hero { text-align: center; padding-block: 120px 96px; }
+    .hero p { margin-inline: auto; margin-block-start: 20px; font-size: 18px; color: var(--ink-2); }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; margin-block-start: 40px; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-block-start: 48px; }
+    .feature-card p { margin-block-start: 8px; color: var(--ink-2); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-block-start: 48px; }
+    .pricing-card { padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .pricing-card.featured { border-color: var(--ink); }
+    .pricing-card .price { font-size: 40px; font-weight: 600; margin-block: 16px; }
+
+    .cta-section { text-align: center; padding-block: 80px; background: var(--fill); border-radius: var(--radius); }
+    .cta-section .btn { margin-block-start: 32px; }
+
+    .footer { padding-block: 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+    .footer-links { display: flex; gap: 24px; margin-block: 16px; }
+    .footer-copyright { margin-block-start: 16px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">    <!-- NAVIGATION -->
+    <nav class="nav container">
+      <div class="nav-logo">DevTools</div>
+      <ul class="nav-links">
+        <li><a href="#docs">Docs</a></li>
+            <li><a href="#api">API</a></li>
+            <li><a href="#guides">Guides</a></li>
+            <li><a href="#changelog">Changelog</a></li>
+      </ul>
+      <a href="#" class="btn btn-primary btn-sm">Get API Key</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero container">
+      <h1>Build with DevTools</h1>
+      <p>Complete API reference, guides, and code examples. Everything you need to integrate DevTools into your application.</p>
+      <div class="hero-cta">
+        <a href="#docs" class="btn btn-primary">Read the docs</a>
+        <a href="#" class="btn btn-secondary">View on GitHub</a>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section container">
+      <h2>What you can build</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          
+          <h3>REST API</h3>
+          <p>Full CRUD operations with predictable URLs, standard HTTP methods, and JSON responses.</p>
+        </div>
+        <div class="feature-card">
+          
+          <h3>GraphQL</h3>
+          <p>Query exactly what you need. Single endpoint, strongly typed schema, real-time subscriptions.</p>
+        </div>
+        <div class="feature-card">
+          
+          <h3>Webhooks</h3>
+          <p>Get notified when events happen. Reliable delivery with automatic retries and signing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section container">
+      <h2>Get started in 5 minutes</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>1. Get your API key</h3>
+          <p>Sign up and generate an API key from your dashboard.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>2. Make your first request</h3>
+          <p>curl -H 'Authorization: Bearer YOUR_KEY' https://api.devtools.dev/v1/status</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>3. Build something great</h3>
+          <p>Use our SDKs (Node, Python, Go, Ruby) or raw HTTP — your choice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHANGELOG -->
+    <section class="section container">
+      <h2>What's new</h2>
+      
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container">
+      <h2>Common questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What are the rate limits?</summary>
+          <p>Free tier: 1,000 req/min. Pro: 10,000 req/min. Enterprise: custom.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you offer SLAs?</summary>
+          <p>Enterprise plans include a 99.99% uptime SLA. Pro plans have 99.9%.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I self-host?</summary>
+          <p>Yes, Enterprise plans include a self-hosted option with full data control.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="cta-section container">
+        <h2>Ready to build?</h2>
+        <p>Start free. No credit card required.</p>
+        <a href="#" class="btn btn-primary">Create account</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer container">
+      <div class="footer-logo">DevTools</div>
+      <nav class="footer-links">
+        <a href="#">Status</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      </nav>
+      <p class="footer-copyright">© 2024 DevTools, Inc.</p>
+    </footer>
+  </div>
+</body>
+</html>

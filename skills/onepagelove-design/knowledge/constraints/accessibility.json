@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "wcag": {
+    "aa": {
+      "normal_text": 4.5,
+      "large_text": 3.0,
+      "ui_components": 3.0
+    },
+    "aaa": {
+      "normal_text": 7.0,
+      "large_text": 4.5,
+      "ui_components": 4.5
+    },
+    "large_text_definition": {
+      "bold": "18.66px",
+      "regular": "24px"
+    }
+  },
+  "touch_targets": {
+    "minimum_size": "44x44px",
+    "recommended_size": "48x48px",
+    "spacing": "8px minimum between targets"
+  },
+  "focus": {
+    "visible": true,
+    "min_outline": "2px",
+    "min_offset": "2px",
+    "color_contrast": "3:1 against adjacent colors"
+  },
+  "motion": {
+    "honors_reduced_motion": true,
+    "max_flash": "3 per second",
+    "parallax_safe": false
+  },
+  "content": {
+    "alt_text_required": true,
+    "heading_hierarchy": "no levels skipped",
+    "label_required_for_inputs": true,
+    "language_attribute": true
+  },
+  "color": {
+    "not_only_indicator": "Information must not be conveyed by color alone",
+    "dark_canvas_minimum": "Re-measure contrast against actual surface, not page canvas"
+  }
+}

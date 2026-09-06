@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{PAGE_DESCRIPTION}}">
+  
+  <!-- UnoCSS (CDN for prototyping) -->
+  <script src="https://cdn.jsdelivr.net/npm/@unocss/runtime@0.58.0/uno.global.js"></script>
+  
+  <!-- Lit (CDN) -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@lit/dist/lit.js"></script>
+  
+  <!-- Inter Variable Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* === DESIGN TOKENS === */
+    :root {
+      /* Canvas & Surface */
+      --canvas: #ffffff;
+      --surface: #ffffff;
+      --fill: rgb(0 0 0 / 4%);
+      
+      /* Ink Ladder */
+      --ink: #000000;
+      --ink-2: rgb(0 0 0 / 64%);
+      --ink-3: rgb(0 0 0 / 44%);
+      
+      /* Lines */
+      --line: rgb(0 0 0 / 10%);
+      --line-strong: rgb(0 0 0 / 18%);
+      
+      /* Interaction */
+      --hover: rgb(0 0 0 / 5%);
+      --pressed: rgb(0 0 0 / 9%);
+      
+      /* Shape */
+      --radius: 8px;
+      
+      /* Typography */
+      --font-sans: 'Inter', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    /* === RESET === */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      -moz-tab-size: 4;
+      tab-size: 4;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img, svg, video {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* === LAYOUT === */
+    .page {
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 48px;
+    }
+
+    @media (max-width: 960px) {
+      .container {
+        padding-inline: 24px;
+      }
+    }
+
+    /* === SECTIONS === */
+    .section {
+      padding-block: 96px;
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 960px) {
+      .section {
+        padding-block: 64px;
+      }
+    }
+
+    /* === TYPOGRAPHY === */
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    h1 { font-size: clamp(32px, 5vw, 64px); }
+    h2 { font-size: clamp(24px, 3.5vw, 40px); }
+    h3 { font-size: 20px; }
+
+    p {
+      max-width: 65ch;
+      color: var(--ink-2);
+    }
+
+    /* === COMPONENTS === */
+
+    /* Navigation */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding-block: 120px 96px;
+    }
+
+    .hero h1 {
+      margin-inline: auto;
+    }
+
+    .hero p {
+      margin-inline: auto;
+      margin-block-start: 24px;
+      font-size: 18px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-block-start: 40px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding-inline: 20px;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: background-color 160ms ease, transform 100ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+
+    .btn-primary:hover {
+      background: var(--ink-2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--hover);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-block-start: 48px;
+    }
+
+    .feature-card h3 {
+      margin-block-start: 16px;
+    }
+
+    .feature-card p {
+      margin-block-start: 8px;
+      font-size: 15px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-block-start: 48px;
+    }
+
+    .pricing-card {
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--ink);
+    }
+
+    .pricing-card .price {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-block: 16px;
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-block-start: 48px;
+    }
+
+    .testimonial-card {
+      padding: 24px;
+      background: var(--fill);
+      border-radius: var(--radius);
+    }
+
+    .testimonial-card blockquote {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .testimonial-card .attribution {
+      margin-block-start: 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 720px;
+      margin-block-start: 48px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding-block: 20px;
+    }
+
+    .faq-item summary {
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--ink-2);
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin-block-start: 12px;
+      font-size: 15px;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      padding-block: 80px;
+      background: var(--fill);
+      border-radius: var(--radius);
+    }
+
+    .cta-section p {
+      margin-inline: auto;
+      margin-block-start: 12px;
+    }
+
+    .cta-section .btn {
+      margin-block-start: 32px;
+    }
+
+    /* Footer */
+    .footer {
+      padding-block: 48px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* === MOTION === */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <my-page></my-page>
+
+  <script type="module">
+    import { LitElement, html } from 'https://cdn.jsdelivr.net/npm/@lit/dist/lit.js';
+
+    class MyPage extends LitElement {
+      createRenderRoot() { return this; } // No shadow DOM for full-page styling
+
+      render() {
+        return html`
+          <div class="page">
+            <!-- NAVIGATION -->
+            <nav class="nav container">
+              <div class="nav-logo">{{LOGO_TEXT}}</div>
+              <ul class="nav-links">
+                {{NAV_LINKS}}
+              </ul>
+            </nav>
+
+            <!-- HERO -->
+            <section class="hero container">
+              <h1>{{HERO_HEADLINE}}</h1>
+              <p>{{HERO_SUBHEAD}}</p>
+              <div class="hero-cta">
+                <a href="{{PRIMARY_CTA_URL}}" class="btn btn-primary">{{PRIMARY_CTA_TEXT}}</a>
+                {{SECONDARY_CTA}}
+              </div>
+            </section>
+
+            <!-- FEATURES -->
+            {{FEATURES_SECTION}}
+
+            <!-- TESTIMONIALS -->
+            {{TESTIMONIALS_SECTION}}
+
+            <!-- PRICING -->
+            {{PRICING_SECTION}}
+
+            <!-- FAQ -->
+            {{FAQ_SECTION}}
+
+            <!-- CTA -->
+            {{CTA_SECTION}}
+
+            <!-- FOOTER -->
+            <footer class="footer container">
+              {{FOOTER_CONTENT}}
+            </footer>
+          </div>
+        `;
+      }
+    }
+
+    customElements.define('my-page', MyPage);
+  </script>
+</body>
+</html>

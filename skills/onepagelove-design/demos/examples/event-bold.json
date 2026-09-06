@@ -1,0 +1,88 @@
+{
+  "title": "Soundwave Festival 2024",
+  "description": "Annual music festival featuring electronic, indie, and experimental artists. June 14-16, Berlin.",
+  "genre": "event",
+  "style": "bold",
+  "layers": {
+    "structure": { "locked": true },
+    "layout": { "locked": true },
+    "typography": { "locked": true },
+    "color": { "locked": true },
+    "decoration": { "locked": true },
+    "polish": { "locked": true }
+  },
+  "sections": [
+    {
+      "type": "hero",
+      "name": "Hero",
+      "elements": [
+        { "type": "headline", "label": "SOUNDWAVE 2024" },
+        { "type": "subhead", "label": "JUNE 14-16 — BERLIN, GERMANY" },
+        { "type": "cta", "label": "GET TICKETS", "url": "#tickets", "primary": true }
+      ]
+    },
+    {
+      "type": "speakers",
+      "name": "Lineup",
+      "elements": [
+        { "type": "headline", "label": "THIS YEAR'S LINEUP" },
+        { "type": "speaker", "name": "NINA KRAVIZ", "role": "DJ / Producer", "photo": "" },
+        { "type": "speaker", "name": "BONOBO", "role": "Live Electronic", "photo": "" },
+        { "type": "speaker", "name": "CARIBOU", "role": "Live Set", "photo": "" },
+        { "type": "speaker", "name": "JAMIE XX", "role": "DJ Set", "photo": "" },
+        { "type": "speaker", "name": "FOUR TET", "role": "Live Electronic", "photo": "" },
+        { "type": "speaker", "name": "PEGGY GOU", "role": "DJ Set", "photo": "" }
+      ]
+    },
+    {
+      "type": "schedule",
+      "name": "Schedule",
+      "elements": [
+        { "type": "headline", "label": "3 DAYS OF MUSIC" },
+        { "type": "schedule-item", "time": "Fri 18:00", "title": "Gates Open", "description": "Welcome drinks and early sets" },
+        { "type": "schedule-item", "time": "Fri 20:00", "title": "Opening Ceremony", "description": "Live audiovisual performance" },
+        { "type": "schedule-item", "time": "Sat 14:00", "title": "Day Stage Opens", "description": "Back-to-back sets across 3 stages" },
+        { "type": "schedule-item", "time": "Sun 22:00", "title": "Closing Set", "description": "Special guest TBA" }
+      ]
+    },
+    {
+      "type": "pricing",
+      "name": "Tickets",
+      "elements": [
+        { "type": "headline", "label": "TICKETS" },
+        { "type": "pricing-tier", "name": "Day Pass", "price": "€89", "features": ["1 day access", "All stages", "Food court access"], "cta": "Buy now", "url": "#" },
+        { "type": "pricing-tier", "name": "Weekend", "price": "€199", "featured": true, "features": ["3 day access", "All stages", "Food court access", "Exclusive merch"], "cta": "Buy now", "url": "#" },
+        { "type": "pricing-tier", "name": "VIP", "price": "€449", "features": ["3 day access", "VIP areas", "Backstage access", "Open bar", "Artist meet & greet"], "cta": "Buy now", "url": "#" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "elements": [
+        { "type": "headline", "label": "GOOD TO KNOW" },
+        { "type": "faq-item", "question": "Is the festival accessible?", "answer": "Yes, all stages and facilities are wheelchair accessible." },
+        { "type": "faq-item", "question": "Can I bring my own food?", "answer": "Outside food is allowed. We also have 20+ food vendors on site." },
+        { "type": "faq-item", "question": "What's the refund policy?", "answer": "Full refund up to 30 days before the event. 50% refund up to 7 days before." }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Stay Updated",
+      "elements": [
+        { "type": "headline", "label": "DON'T MISS A BEAT" },
+        { "type": "subhead", "label": "Get lineup announcements, ticket releases, and exclusive offers." }
+      ]
+    },
+    {
+      "type": "footer",
+      "name": "Footer",
+      "elements": [
+        { "type": "logo", "label": "SOUNDWAVE" },
+        { "type": "footer-link", "label": "Instagram", "url": "#" },
+        { "type": "footer-link", "label": "Twitter", "url": "#" },
+        { "type": "footer-link", "label": "Contact", "url": "#" },
+        { "type": "copyright", "label": "© 2024 Soundwave Festival" }
+      ]
+    }
+  ]
+}

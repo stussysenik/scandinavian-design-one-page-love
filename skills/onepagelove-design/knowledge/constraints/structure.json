@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "layers": [
+    {
+      "id": "structure",
+      "name": "Structure",
+      "order": 0,
+      "description": "Sections, elements, and their spatial relationships",
+      "lockable": true,
+      "requires": []
+    },
+    {
+      "id": "layout",
+      "name": "Layout",
+      "order": 1,
+      "description": "Grid, columns, spacing, alignment",
+      "lockable": true,
+      "requires": ["structure"]
+    },
+    {
+      "id": "typography",
+      "name": "Typography",
+      "order": 2,
+      "description": "Font families, sizes, weights, line-height, tracking",
+      "lockable": true,
+      "requires": ["layout"]
+    },
+    {
+      "id": "color",
+      "name": "Color",
+      "order": 3,
+      "description": "Palette, fills, borders, opacity ladder",
+      "lockable": true,
+      "requires": ["typography"]
+    },
+    {
+      "id": "decoration",
+      "name": "Decoration",
+      "order": 4,
+      "description": "Shadows, gradients, icons, illustrations",
+      "lockable": true,
+      "requires:": ["color"]
+    },
+    {
+      "id": "polish",
+      "name": "Polish",
+      "order": 5,
+      "description": "Motion, transitions, hover states, micro-interactions",
+      "lockable": true,
+      "requires": ["decoration"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "no-skip-layers",
+      "message": "Cannot lock layer {target} — {required} must be locked first",
+      "severity": "error",
+      "check": "layer.requires.all_locked"
+    },
+    {
+      "id": "no-decoration-before-color",
+      "message": "Decoration layer requires a color palette. Lock color first.",
+      "severity": "error",
+      "check": "decoration.requires.color_locked"
+    },
+    {
+      "id": "no-type-before-layout",
+      "message": "Typography sizes depend on column widths. Lock layout first.",
+      "severity": "error",
+      "check": "typography.requires.layout_locked"
+    },
+    {
+      "id": "cascade-warning",
+      "message": "Unlocking {layer} will invalidate {dependents}. Review recommended.",
+      "severity": "warning",
+      "check": "unlock.has_dependents"
+    },
+    {
+      "id": "density-budget",
+      "message": "Section '{section}' has {count} elements (max {max}). Consider splitting or nesting.",
+      "severity": "warning",
+      "check": "section.element_count <= max_elements"
+    },
+    {
+      "id": "single-primary-action",
+      "message": "Multiple primary CTAs detected in viewport. One primary action per section.",
+      "severity": "warning",
+      "check": "section.primary_actions <= 1"
+    },
+    {
+      "id": "contrast-minimum",
+      "message": "Text contrast {ratio}:1 below WCAG minimum ({min}:1) for '{element}'.",
+      "severity": "error",
+      "check": "element.contrast_ratio >= wcag_minimum"
+    },
+    {
+      "id": "style-coherence",
+      "message": "Style '{style_a}' conflicts with '{style_b}'. They share contradictory constraints.",
+      "severity": "error",
+      "check": "style.conflicts.none_active"
+    }
+  ]
+}

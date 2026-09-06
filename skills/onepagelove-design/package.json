@@ -1,0 +1,22 @@
+{
+  "name": "onepagelove-design",
+  "version": "0.1.0",
+  "description": "One Page Love design skill — generate single-page websites using composable design primitives",
+  "type": "module",
+  "bin": {
+    "opl-match": "./scripts/match.js",
+    "opl-preview": "./scripts/preview.js",
+    "opl-validate": "./scripts/validate.js",
+    "opl-compose": "./scripts/compose.js",
+    "opl-pipeline": "./scripts/pipeline.js"
+  },
+  "scripts": {
+    "match": "node scripts/match.js",
+    "preview": "node scripts/preview.js",
+    "validate": "node scripts/validate.js",
+    "compose": "node scripts/compose.js",
+    "pipeline": "node scripts/pipeline.js",
+    "demo": "node scripts/pipeline.js \"SaaS landing page for a design tool\" --output demos/outputs/demo-saas.html",
+    "test": "node scripts/validate.js demos/examples/saas-minimal.json && node scripts/validate.js demos/examples/portfolio-brutalist.json && node scripts/validate.js demos/examples/event-bold.json && echo 'All demos valid'"
+  }
+}

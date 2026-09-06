@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>saas — minimal</title>
+  <meta name="description" content="SaaS landing page for a design tool">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #ffffff;
+      --ink: #000000;
+      --ink-2: rgb(0 0 0 / 64%);
+      --ink-3: rgb(0 0 0 / 44%);
+      --line: rgb(0 0 0 / 10%);
+      --fill: rgb(0 0 0 / 4%);
+      --radius: 8px;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1200px; margin-inline: auto; padding-inline: 48px; }
+    @media (max-width: 960px) { .container { padding-inline: 24px; } }
+
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+    h1 { font-size: clamp(32px, 5vw, 56px); }
+    h2 { font-size: clamp(24px, 3.5vw, 40px); }
+    h3 { font-size: 20px; }
+
+    .section { padding-block: 96px; }
+    @media (max-width: 960px) { .section { padding-block: 64px; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding-inline: 20px;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: background-color 160ms ease, transform 100ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--ink); color: var(--canvas); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; }
+    .nav-logo { font-weight: 600; font-size: 18px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+
+    .hero { text-align: center; padding-block: 120px 96px; }
+    .hero p { margin-inline: auto; margin-block-start: 20px; font-size: 18px; color: var(--ink-2); }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; margin-block-start: 40px; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-block-start: 48px; }
+    .feature-card p { margin-block-start: 8px; color: var(--ink-2); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-block-start: 48px; }
+    .pricing-card { padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .pricing-card.featured { border-color: var(--ink); }
+    .pricing-card .price { font-size: 40px; font-weight: 600; margin-block: 16px; }
+
+    .cta-section { text-align: center; padding-block: 80px; background: var(--fill); border-radius: var(--radius); }
+    .cta-section .btn { margin-block-start: 32px; }
+
+    .footer { padding-block: 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+    .footer-links { display: flex; gap: 24px; margin-block: 16px; }
+    .footer-copyright { margin-block-start: 16px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">    <!-- HERO -->
+    <section class="hero container">
+      <h1>Your Headline Here</h1>
+      <p>A compelling subhead that explains the value.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn btn-primary">Get Started</a>
+        
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section container">
+      <h2>Features</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          
+          <h3>Feature One</h3>
+          <p>Description of this feature.</p>
+        </div>
+        <div class="feature-card">
+          
+          <h3>Feature Two</h3>
+          <p>Description of this feature.</p>
+        </div>
+        <div class="feature-card">
+          
+          <h3>Feature Three</h3>
+          <p>Description of this feature.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="section container">
+      <div class="social-proof">
+        
+        
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section container">
+      <h2>Pricing</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Starter</h3>
+          <div class="price">$9</div>
+          <ul class="pricing-features">
+            <li>Feature A</li>
+            <li>Feature B</li>
+          </ul>
+          <a href="#" class="btn btn-secondary">Choose</a>
+        </div>
+        <div class="pricing-card featured">
+          <h3>Pro</h3>
+          <div class="price">$29</div>
+          <ul class="pricing-features">
+            <li>Feature A</li>
+            <li>Feature B</li>
+            <li>Feature C</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Choose</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Enterprise</h3>
+          <div class="price">$99</div>
+          <ul class="pricing-features">
+            <li>Everything in Pro</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="#" class="btn btn-secondary">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container">
+      <h2>FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How does this work?</summary>
+          <p>Explanation here.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is included?</summary>
+          <p>Everything you need.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="cta-section container">
+        <h2>Ready to get started?</h2>
+        
+        <a href="#" class="btn btn-primary">Sign Up Now</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer container">
+      
+      <nav class="footer-links">
+        
+      </nav>
+      <p class="footer-copyright">© 2026 Company Name</p>
+    </footer>
+  </div>
+</body>
+</html>

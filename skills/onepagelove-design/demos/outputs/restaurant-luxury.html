@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Noir — Fine Dining</title>
+  <meta name="description" content="Fine dining restaurant in the heart of Copenhagen. Seasonal tasting menu by Chef Astrid Larsen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #ffffff or #0a0a0a (dark luxury);
+      --ink: #000000;
+      --ink-2: rgb(0 0 0 / 64%);
+      --ink-3: rgb(0 0 0 / 44%);
+      --line: rgb(0 0 0 / 10%);
+      --fill: rgb(0 0 0 / 4%);
+      --radius: 8px;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1200px; margin-inline: auto; padding-inline: 48px; }
+    @media (max-width: 960px) { .container { padding-inline: 24px; } }
+
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+    h1 { font-size: clamp(32px, 5vw, 56px); }
+    h2 { font-size: clamp(24px, 3.5vw, 40px); }
+    h3 { font-size: 20px; }
+
+    .section { padding-block: 96px; }
+    @media (max-width: 960px) { .section { padding-block: 64px; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding-inline: 20px;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: background-color 160ms ease, transform 100ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--ink); color: var(--canvas); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; }
+    .nav-logo { font-weight: 600; font-size: 18px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+
+    .hero { text-align: center; padding-block: 120px 96px; }
+    .hero p { margin-inline: auto; margin-block-start: 20px; font-size: 18px; color: var(--ink-2); }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; margin-block-start: 40px; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-block-start: 48px; }
+    .feature-card p { margin-block-start: 8px; color: var(--ink-2); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-block-start: 48px; }
+    .pricing-card { padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .pricing-card.featured { border-color: var(--ink); }
+    .pricing-card .price { font-size: 40px; font-weight: 600; margin-block: 16px; }
+
+    .cta-section { text-align: center; padding-block: 80px; background: var(--fill); border-radius: var(--radius); }
+    .cta-section .btn { margin-block-start: 32px; }
+
+    .footer { padding-block: 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+    .footer-links { display: flex; gap: 24px; margin-block: 16px; }
+    .footer-copyright { margin-block-start: 16px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">    <!-- HERO -->
+    <section class="hero container">
+      <h1>Maison Noir</h1>
+      <p>A seasonal tasting experience by Chef Astrid Larsen. Copenhagen, Denmark.</p>
+      <div class="hero-cta">
+        <a href="#reserve" class="btn btn-primary">Reserve a Table</a>
+        
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section container">
+      <h2>The Experience</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          
+          <h3>Seasonal Tasting Menu</h3>
+          <p>A 12-course journey through Nordic ingredients, reimagined with French technique.</p>
+        </div>
+        <div class="feature-card">
+          
+          <h3>Natural Wine Pairing</h3>
+          <p>Curated by our sommelier from small producers across Europe.</p>
+        </div>
+        <div class="feature-card">
+          
+          <h3>Intimate Setting</h3>
+          <p>Seating just 28 guests. Every table has a view of the open kitchen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section container">
+      <h2>In the Kitchen</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="/img/dish-1.jpg" alt="First course: Cured scallop with sea buckthorn" loading="lazy">
+          <p class="gallery-caption">Cured Scallop — Sea Buckthorn, Dill Oil</p>
+        </div>
+        <div class="gallery-item">
+          <img src="/img/dish-2.jpg" alt="Main course: Venison with root vegetables" loading="lazy">
+          <p class="gallery-caption">Venison — Roasted Roots, Juniper</p>
+        </div>
+        <div class="gallery-item">
+          <img src="/img/dish-3.jpg" alt="Dessert: Chocolate and birch" loading="lazy">
+          <p class="gallery-caption">Dark Chocolate — Birch Caramel, Spruce</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section container">
+      <h2>In Their Words</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <blockquote>"A masterclass in restraint and flavor. Maison Noir is Copenhagen's most exciting new restaurant."</blockquote>
+          <div class="attribution">— The New York Times</div>
+        </div>
+        <div class="testimonial-card">
+          <blockquote>"Chef Larsen's tasting menu is a love letter to Nordic ingredients. Unmissable."</blockquote>
+          <div class="attribution">— Michelin Guide</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section container">
+      <h2>Reserve</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p><a href="mailto:reservations@maison-noir.dk">reservations@maison-noir.dk</a></p>
+        </div>
+        
+        <form class="contact-form" action="#" method="POST">
+          <input type="text" name="name" placeholder="Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <textarea name="message" placeholder="Message" rows="5" required></textarea>
+          <button type="submit" class="btn btn-primary">Send message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer container">
+      <div class="footer-logo">Maison Noir</div>
+      <nav class="footer-links">
+        <a href="#">Instagram</a>
+      <a href="#">Privacy</a>
+      </nav>
+      <p class="footer-copyright">© 2024 Maison Noir. Copenhagen, Denmark.</p>
+    </footer>
+  </div>
+</body>
+</html>

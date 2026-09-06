@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "styles": {
+    "compatible": [
+      ["minimal", "typographic"],
+      ["minimal", "editorial"],
+      ["brutalist", "bold"],
+      ["typographic", "editorial"],
+      ["flat-design", "minimal"],
+      ["illustrative", "fun"],
+      ["gradients", "futuristic"]
+    ],
+    "neutral": [
+      ["minimal", "flat-design"],
+      ["typographic", "minimal"],
+      ["brutalist", "grid-layout"]
+    ],
+    "conflicting": [
+      ["minimal", "brutalist"],
+      ["minimal", "glassmorphism"],
+      ["minimal", "expressive"],
+      ["brutalist", "luxury"],
+      ["brutalist", "glassmorphism"],
+      ["luxury", "brutalist"],
+      ["illustrative", "typographic"],
+      ["editorial", "futuristic"]
+    ]
+  },
+  "rules": [
+    {
+      "id": "no-mixed-contradictions",
+      "message": "Cannot combine '{a}' and '{b}' — their core constraints contradict.",
+      "severity": "error"
+    },
+    {
+      "id": "warn-unusual-combos",
+      "message": "Combining '{a}' and '{b}' is unusual. Intentional?",
+      "severity": "warning"
+    },
+    {
+      "id": "genre-style-fit",
+      "message": "Style '{style}' is uncommon for genre '{genre}'. Typical styles: {typical}.",
+      "severity": "info"
+    }
+  ],
+  "genre_typical_styles": {
+    "saas": ["minimal", "flat-design", "typographic", "scroll-effects"],
+    "portfolio": ["minimal", "typographic", "editorial", "brutalist"],
+    "landing-page": ["minimal", "flat-design", "illustrative", "gradients"],
+    "personal": ["minimal", "typographic", "retro-vintage", "illustrative"],
+    "event": ["bold", "fun", "illustrative", "typographic"],
+    "e-commerce": ["minimal", "flat-design", "luxury", "editorial"],
+    "startup": ["minimal", "flat-design", "bold", "scroll-effects"],
+    "restaurant": ["editorial", "luxury", "illustrative", "minimal"],
+    "app": ["minimal", "flat-design", "3d", "illustrative"],
+    "experimental": ["brutalist", "glitch", "futuristic", "horizontal-layout"]
+  }
+}

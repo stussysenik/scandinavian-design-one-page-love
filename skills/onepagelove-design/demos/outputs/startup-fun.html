@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Studio — Creative Agency</title>
+  <meta name="description" content="We design playful brands and digital experiences for ambitious startups.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: white or light pastel;
+      --ink: #000000;
+      --ink-2: rgb(0 0 0 / 64%);
+      --ink-3: rgb(0 0 0 / 44%);
+      --line: rgb(0 0 0 / 10%);
+      --fill: rgb(0 0 0 / 4%);
+      --radius: 8px;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1200px; margin-inline: auto; padding-inline: 48px; }
+    @media (max-width: 960px) { .container { padding-inline: 24px; } }
+
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+    h1 { font-size: clamp(32px, 5vw, 56px); }
+    h2 { font-size: clamp(24px, 3.5vw, 40px); }
+    h3 { font-size: 20px; }
+
+    .section { padding-block: 96px; }
+    @media (max-width: 960px) { .section { padding-block: 64px; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding-inline: 20px;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: background-color 160ms ease, transform 100ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--ink); color: var(--canvas); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; }
+    .nav-logo { font-weight: 600; font-size: 18px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+
+    .hero { text-align: center; padding-block: 120px 96px; }
+    .hero p { margin-inline: auto; margin-block-start: 20px; font-size: 18px; color: var(--ink-2); }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; margin-block-start: 40px; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-block-start: 48px; }
+    .feature-card p { margin-block-start: 8px; color: var(--ink-2); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-block-start: 48px; }
+    .pricing-card { padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .pricing-card.featured { border-color: var(--ink); }
+    .pricing-card .price { font-size: 40px; font-weight: 600; margin-block: 16px; }
+
+    .cta-section { text-align: center; padding-block: 80px; background: var(--fill); border-radius: var(--radius); }
+    .cta-section .btn { margin-block-start: 32px; }
+
+    .footer { padding-block: 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+    .footer-links { display: flex; gap: 24px; margin-block: 16px; }
+    .footer-copyright { margin-block-start: 16px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">    <!-- NAVIGATION -->
+    <nav class="nav container">
+      <div class="nav-logo">🎨 Pixel</div>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+      </ul>
+      
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero container">
+      <h1>We make brands that don't bore people 🎉</h1>
+      <p>Design studio for startups who want to stand out. Brand, web, illustration — we do it all.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Let's chat!</a>
+        <a href="#work" class="btn btn-secondary">See our work</a>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section container">
+      <h2>What we do</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>🎯 Brand Identity</h3>
+          <p>Logos, color, type, voice — the whole package. We'll make you memorable.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>🌐 Websites</h3>
+          <p>Beautiful, fast, conversion-focused. Built to impress and perform.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🖼️</div>
+          <h3>🖼️ Illustration</h3>
+          <p>Custom illustrations that give your brand a unique visual language.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section container">
+      <h2>Stuff we're proud of</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="/img/work-1.jpg" alt="Brand design for a fintech startup" loading="lazy">
+          <p class="gallery-caption">PULSE — Fintech Brand Identity</p>
+        </div>
+        <div class="gallery-item">
+          <img src="/img/work-2.jpg" alt="Website for a sustainable fashion brand" loading="lazy">
+          <p class="gallery-caption">ECHO — Sustainable Fashion Website</p>
+        </div>
+        <div class="gallery-item">
+          <img src="/img/work-3.jpg" alt="Illustration series for a food delivery app" loading="lazy">
+          <p class="gallery-caption">NOSH — Food App Illustrations</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section container">
+      <h2>The humans behind the pixels</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="team-photo"></div>
+          <h3>Mika Okafor</h3>
+          <p>Founder & Creative Director</p>
+        </div>
+        <div class="team-member">
+          <div class="team-photo"></div>
+          <h3>Lena Schmidt</h3>
+          <p>Lead Designer</p>
+        </div>
+        <div class="team-member">
+          <div class="team-photo"></div>
+          <h3>Tomás Reyes</h3>
+          <p>Developer</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section container">
+      <h2>What clients say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <blockquote>"Pixel completely transformed our brand. We went from forgettable to unforgettable."</blockquote>
+          <div class="attribution">— Amira Chen, CEO, Pulse</div>
+        </div>
+        <div class="testimonial-card">
+          <blockquote>"Working with Pixel was the best decision we made. They just get it."</blockquote>
+          <div class="attribution">— Jonas Berg, Founder, Echo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="cta-section container">
+        <h2>Got a project? Let's make something awesome.</h2>
+        
+        <a href="#contact" class="btn btn-primary">Start a project</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer container">
+      <div class="footer-logo">🎨 Pixel Studio</div>
+      <nav class="footer-links">
+        <a href="#">Twitter</a>
+      <a href="#">Dribbble</a>
+      <a href="#">Email</a>
+      </nav>
+      <p class="footer-copyright">© 2024 Pixel Studio</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "title": "Lumin — Design Tool for Teams",
+  "description": "A collaborative design tool for modern teams. Ship faster with real-time collaboration.",
+  "genre": "saas",
+  "style": "minimal",
+  "layers": {
+    "structure": { "locked": true },
+    "layout": { "locked": true },
+    "typography": { "locked": true },
+    "color": { "locked": true },
+    "decoration": { "locked": true },
+    "polish": { "locked": true }
+  },
+  "sections": [
+    {
+      "type": "nav",
+      "name": "Navigation",
+      "elements": [
+        { "type": "logo", "label": "Lumin" },
+        { "type": "nav-links", "items": [
+          { "label": "Features", "url": "#features" },
+          { "label": "Pricing", "url": "#pricing" },
+          { "label": "Docs", "url": "#docs" }
+        ]},
+        { "type": "nav-cta", "label": "Try Free", "url": "#" }
+      ]
+    },
+    {
+      "type": "hero",
+      "name": "Hero",
+      "elements": [
+        { "type": "headline", "label": "Design together, ship faster" },
+        { "type": "subhead", "label": "The collaborative design tool your team will actually use. Real-time editing, version history, and handoff — in one place." },
+        { "type": "cta", "label": "Start for free", "url": "#", "primary": true },
+        { "type": "secondary-cta", "label": "Watch demo", "url": "#" }
+      ]
+    },
+    {
+      "type": "social-proof",
+      "name": "Social Proof",
+      "elements": [
+        { "type": "stat", "value": "10,000+", "label": "teams" },
+        { "type": "stat", "value": "99.9%", "label": "uptime" },
+        { "type": "stat", "value": "4.9/5", "label": "rating" }
+      ]
+    },
+    {
+      "type": "features",
+      "name": "Features",
+      "elements": [
+        { "type": "headline", "label": "Everything you need to design and ship" },
+        { "type": "feature-card", "title": "Real-time collaboration", "body": "Edit together in real time. See cursors, comments, and changes as they happen.", "icon": "🔄" },
+        { "type": "feature-card", "title": "Version history", "body": "Every change is saved. Branch, merge, and restore any point in time.", "icon": "📋" },
+        { "type": "feature-card", "title": "Developer handoff", "body": "Generate specs, assets, and code snippets automatically.", "icon": "📦" }
+      ]
+    },
+    {
+      "type": "how-it-works",
+      "name": "How It Works",
+      "elements": [
+        { "type": "headline", "label": "Start designing in minutes" },
+        { "type": "step", "title": "Import your files", "body": "Drag and drop your existing designs or start from a template." },
+        { "type": "step", "title": "Invite your team", "body": "Add collaborators with a link. Set permissions per person." },
+        { "type": "step", "title": "Design and ship", "body": "Collaborate in real time and hand off to developers when ready." }
+      ]
+    },
+    {
+      "type": "testimonials",
+      "name": "Testimonials",
+      "elements": [
+        { "type": "headline", "label": "Loved by design teams" },
+        { "type": "testimonial-card", "quote": "Lumin replaced three tools for us. The real-time collaboration is seamless.", "author": "Sarah Chen", "role": "Head of Design, Stripe" },
+        { "type": "testimonial-card", "quote": "The handoff feature alone saved us 10 hours a week. Game changer.", "author": "Marcus Rivera", "role": "CTO, Loom" }
+      ]
+    },
+    {
+      "type": "pricing",
+      "name": "Pricing",
+      "elements": [
+        { "type": "headline", "label": "Simple, transparent pricing" },
+        { "type": "pricing-tier", "name": "Starter", "price": "$0", "features": ["3 projects", "1 team member", "Community support"], "cta": "Get started", "url": "#" },
+        { "type": "pricing-tier", "name": "Team", "price": "$12", "featured": true, "features": ["Unlimited projects", "Unlimited team members", "Priority support", "Version history"], "cta": "Start free trial", "url": "#" },
+        { "type": "pricing-tier", "name": "Enterprise", "price": "$49", "features": ["Everything in Team", "SSO", "Dedicated support", "Custom contracts"], "cta": "Contact sales", "url": "#" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "elements": [
+        { "type": "headline", "label": "Frequently asked questions" },
+        { "type": "faq-item", "question": "How does the free plan work?", "answer": "The free plan includes 3 projects and 1 team member. No credit card required." },
+        { "type": "faq-item", "question": "Can I import from Figma or Sketch?", "answer": "Yes, we support importing from Figma, Sketch, and Adobe XD." },
+        { "type": "faq-item", "question": "Is there a discount for annual billing?", "answer": "Yes, annual billing saves you 20% compared to monthly." }
+      ]
+    },
+    {
+      "type": "cta",
+      "name": "Call to Action",
+      "elements": [
+        { "type": "headline", "label": "Ready to design better, together?" },
+        { "type": "subhead", "label": "Join 10,000+ teams already using Lumin." },
+        { "type": "cta", "label": "Start for free", "url": "#", "primary": true }
+      ]
+    },
+    {
+      "type": "footer",
+      "name": "Footer",
+      "elements": [
+        { "type": "logo", "label": "Lumin" },
+        { "type": "footer-link", "label": "Privacy", "url": "#" },
+        { "type": "footer-link", "label": "Terms", "url": "#" },
+        { "type": "footer-link", "label": "Contact", "url": "#" },
+        { "type": "copyright", "label": "© 2024 Lumin, Inc." }
+      ]
+    }
+  ]
+}

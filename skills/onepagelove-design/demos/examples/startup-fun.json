@@ -1,0 +1,96 @@
+{
+  "title": "Pixel Studio — Creative Agency",
+  "description": "We design playful brands and digital experiences for ambitious startups.",
+  "genre": "startup",
+  "style": "fun",
+  "layers": {
+    "structure": { "locked": true },
+    "layout": { "locked": true },
+    "typography": { "locked": true },
+    "color": { "locked": true },
+    "decoration": { "locked": true },
+    "polish": { "locked": true }
+  },
+  "sections": [
+    {
+      "type": "nav",
+      "name": "Navigation",
+      "elements": [
+        { "type": "logo", "label": "🎨 Pixel" },
+        { "type": "nav-links", "items": [
+          { "label": "Work", "url": "#work" },
+          { "label": "Services", "url": "#services" },
+          { "label": "Contact", "url": "#contact" }
+        ]}
+      ]
+    },
+    {
+      "type": "hero",
+      "name": "Hero",
+      "elements": [
+        { "type": "headline", "label": "We make brands that don't bore people 🎉" },
+        { "type": "subhead", "label": "Design studio for startups who want to stand out. Brand, web, illustration — we do it all." },
+        { "type": "cta", "label": "Let's chat!", "url": "#contact", "primary": true },
+        { "type": "secondary-cta", "label": "See our work", "url": "#work" }
+      ]
+    },
+    {
+      "type": "features",
+      "name": "Services",
+      "elements": [
+        { "type": "headline", "label": "What we do" },
+        { "type": "feature-card", "title": "🎯 Brand Identity", "body": "Logos, color, type, voice — the whole package. We'll make you memorable.", "icon": "🎯" },
+        { "type": "feature-card", "title": "🌐 Websites", "body": "Beautiful, fast, conversion-focused. Built to impress and perform.", "icon": "🌐" },
+        { "type": "feature-card", "title": "🖼️ Illustration", "body": "Custom illustrations that give your brand a unique visual language.", "icon": "🖼️" }
+      ]
+    },
+    {
+      "type": "gallery",
+      "name": "Selected Work",
+      "elements": [
+        { "type": "headline", "label": "Stuff we're proud of" },
+        { "type": "gallery-item", "image": "/img/work-1.jpg", "alt": "Brand design for a fintech startup", "caption": "PULSE — Fintech Brand Identity" },
+        { "type": "gallery-item", "image": "/img/work-2.jpg", "alt": "Website for a sustainable fashion brand", "caption": "ECHO — Sustainable Fashion Website" },
+        { "type": "gallery-item", "image": "/img/work-3.jpg", "alt": "Illustration series for a food delivery app", "caption": "NOSH — Food App Illustrations" }
+      ]
+    },
+    {
+      "type": "team",
+      "name": "Team",
+      "elements": [
+        { "type": "headline", "label": "The humans behind the pixels" },
+        { "type": "team-member", "name": "Mika Okafor", "role": "Founder & Creative Director", "photo": "" },
+        { "type": "team-member", "name": "Lena Schmidt", "role": "Lead Designer", "photo": "" },
+        { "type": "team-member", "name": "Tomás Reyes", "role": "Developer", "photo": "" }
+      ]
+    },
+    {
+      "type": "testimonials",
+      "name": "Kind Words",
+      "elements": [
+        { "type": "headline", "label": "What clients say" },
+        { "type": "testimonial-card", "quote": "Pixel completely transformed our brand. We went from forgettable to unforgettable.", "author": "Amira Chen", "role": "CEO, Pulse" },
+        { "type": "testimonial-card", "quote": "Working with Pixel was the best decision we made. They just get it.", "author": "Jonas Berg", "role": "Founder, Echo" }
+      ]
+    },
+    {
+      "type": "cta",
+      "name": "Get in Touch",
+      "elements": [
+        { "type": "headline", "label": "Got a project? Let's make something awesome." },
+        { "type": "cta", "label": "Start a project", "url": "#contact", "primary": true }
+      ]
+    },
+    {
+      "type": "footer",
+      "name": "Footer",
+      "elements": [
+        { "type": "logo", "label": "🎨 Pixel Studio" },
+        { "type": "footer-link", "label": "Twitter", "url": "#" },
+        { "type": "footer-link", "label": "Dribbble", "url": "#" },
+        { "type": "footer-link", "label": "Email", "url": "#" },
+        { "type": "copyright", "label": "© 2024 Pixel Studio" }
+      ]
+    }
+  ]
+}

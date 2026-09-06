@@ -1,0 +1,73 @@
+{
+  "title": "Maison Noir — Fine Dining",
+  "description": "Fine dining restaurant in the heart of Copenhagen. Seasonal tasting menu by Chef Astrid Larsen.",
+  "genre": "restaurant",
+  "style": "luxury",
+  "layers": {
+    "structure": { "locked": true },
+    "layout": { "locked": true },
+    "typography": { "locked": true },
+    "color": { "locked": true },
+    "decoration": { "locked": true },
+    "polish": { "locked": true }
+  },
+  "sections": [
+    {
+      "type": "hero",
+      "name": "Hero",
+      "elements": [
+        { "type": "headline", "label": "Maison Noir" },
+        { "type": "subhead", "label": "A seasonal tasting experience by Chef Astrid Larsen. Copenhagen, Denmark." },
+        { "type": "cta", "label": "Reserve a Table", "url": "#reserve", "primary": true }
+      ]
+    },
+    {
+      "type": "features",
+      "name": "Experience",
+      "elements": [
+        { "type": "headline", "label": "The Experience" },
+        { "type": "feature-card", "title": "Seasonal Tasting Menu", "body": "A 12-course journey through Nordic ingredients, reimagined with French technique." },
+        { "type": "feature-card", "title": "Natural Wine Pairing", "body": "Curated by our sommelier from small producers across Europe." },
+        { "type": "feature-card", "title": "Intimate Setting", "body": "Seating just 28 guests. Every table has a view of the open kitchen." }
+      ]
+    },
+    {
+      "type": "gallery",
+      "name": "Gallery",
+      "elements": [
+        { "type": "headline", "label": "In the Kitchen" },
+        { "type": "gallery-item", "image": "/img/dish-1.jpg", "alt": "First course: Cured scallop with sea buckthorn", "caption": "Cured Scallop — Sea Buckthorn, Dill Oil" },
+        { "type": "gallery-item", "image": "/img/dish-2.jpg", "alt": "Main course: Venison with root vegetables", "caption": "Venison — Roasted Roots, Juniper" },
+        { "type": "gallery-item", "image": "/img/dish-3.jpg", "alt": "Dessert: Chocolate and birch", "caption": "Dark Chocolate — Birch Caramel, Spruce" }
+      ]
+    },
+    {
+      "type": "testimonials",
+      "name": "Press",
+      "elements": [
+        { "type": "headline", "label": "In Their Words" },
+        { "type": "testimonial-card", "quote": "A masterclass in restraint and flavor. Maison Noir is Copenhagen's most exciting new restaurant.", "author": "The New York Times" },
+        { "type": "testimonial-card", "quote": "Chef Larsen's tasting menu is a love letter to Nordic ingredients. Unmissable.", "author": "Michelin Guide" }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Reservations",
+      "elements": [
+        { "type": "headline", "label": "Reserve" },
+        { "type": "email", "label": "reservations@maison-noir.dk" },
+        { "type": "contact-form" }
+      ]
+    },
+    {
+      "type": "footer",
+      "name": "Footer",
+      "elements": [
+        { "type": "logo", "label": "Maison Noir" },
+        { "type": "footer-link", "label": "Instagram", "url": "#" },
+        { "type": "footer-link", "label": "Privacy", "url": "#" },
+        { "type": "copyright", "label": "© 2024 Maison Noir. Copenhagen, Denmark." }
+      ]
+    }
+  ]
+}
